@@ -1,0 +1,36 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', 'paper/figure.tex', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs.
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Figure 1 computed again and compared with paper/figure.tex
+        run: ./run_and_check.sh python3 figure.py
+      - name: Algebraic identities (exact)
+        run: ./run_and_check.sh python3 identities.py
+      - name: The numbers lambda
+        run: ./run_and_check.sh python3 table.py
+      - name: Install mpmath
+        run: python3 -m pip install mpmath==1.4.1
+      - name: The inequalities on the paths (numerical)
+        run: ./run_and_check.sh python3 paths.py
+      - name: Modes compared with printed values and with the theorems (numerical)
+        run: ./run_and_check.sh python3 modes.py
+      - name: Counting modes in boxes (numerical)
+        run: ./run_and_check.sh python3 count.py

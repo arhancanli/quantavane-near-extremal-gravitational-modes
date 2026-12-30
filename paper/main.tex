@@ -1,0 +1,803 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz}
+\providecommand{\texorpdfstring}[2]{#1}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\eps}{\varepsilon}\newcommand{\half}{\tfrac12}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}\newcommand{\G}{\mathcal G}\newcommand{\E}{\mathcal E}
+\newcommand{\rph}{r_{\rm ph}}\newcommand{\pt}{\tilde\psi}\newcommand{\rb}{\bar r}
+\newcommand{\nab}{\mathop{\nabla\mkern-13mu/}}\newcommand{\lap}{\mathop{\Delta\mkern-13mu/}}
+\numberwithin{equation}{section}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}Slowly decaying gravitational and electromagnetic modes of near-extremal Reissner--Nordstr\"om--de Sitter black holes}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a prediction of Dias, Reall and Santos (arXiv:1808.02895) on coupled gravitational and electromagnetic perturbations of Reissner--Nordstr\"om--de Sitter black holes with nearly extremal charge. From the region near the horizon they derived the frequencies $\omega=-i\kappa_-(\lambda+n)$ with explicit numbers $\lambda$, where $\kappa_-$ is the surface gravity of the Cauchy horizon, and concluded with numerical help that near extremality the slowest mode has $\lambda=\lambda_*>2$. We show that no other slowly decaying modes exist: for every $C$ there is $N$ such that close to extremality every mode with $-\im\omega\le C\kappa_-$, of either parity and any angular momentum, has $|\re\omega|\le N\kappa_-$, and these modes, divided by $\kappa_-$, converge to the numbers $-i(\lambda+n)$. So for fixed $\Lambda M^2$ between $0$ and $2/9$ the spectral gap $\alpha$ satisfies $\alpha/\kappa_-\to\lambda_*>2$ as the charge tends to its extremal value. We also prove a formula for the first correction, which Stuchl\'ik and Zhidenko (arXiv:2506.09829) had found numerically for small $\Lambda$. With theorems of Hintz, Vasy and Dyatlov it follows that close to extremality, for smooth initial data, solutions of the linearised Einstein--Maxwell equations are twice continuously differentiable up to the Cauchy horizon, away from the bifurcation sphere, after subtraction of a linearised Kerr--Newman--de Sitter solution. This holds in one gauge, reached by a transformation that may be singular at the Cauchy horizon. The proof uses complex paths on which outgoing solutions decay, as in our paper on scalar waves. The equations are linear, and the range of charges is not explicit.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+This paper proves a prediction of Dias, Reall and Santos \cite{DRS}. They studied the coupled gravitational and electromagnetic perturbations of charged black holes in a universe with positive cosmological constant $\Lambda$. For nearly extremal charge they derived the frequencies of a family of slowly decaying modes from the geometry near the horizon, and concluded, by a combination of analytical and numerical calculations, that this family contains the slowest mode. The numbers $\lambda$ below are theirs, and so is the conclusion that close to extremality the ratio of the spectral gap to the surface gravity of the Cauchy horizon exceeds $2$. What is added here is a proof that there are no other slowly decaying modes, with its consequences.
+
+A Reissner--Nordstr\"om--de Sitter black hole has mass $M>0$, charge $Q\ne0$ and the metric
+\begin{equation}\label{metric}
+g=-f\,dt^2+f^{-1}dr^2+r^2g_{S^2},\qquad f(r)=1-\frac{2M}r+\frac{Q^2}{r^2}-\frac{\Lambda r^2}3 .
+\end{equation}
+We assume that $f$ has three simple positive zeros $r_-<r_+<r_c$, the radii of the Cauchy, the event and the cosmological horizon. Let $\kappa_j=\half|f'(r_j)|$, $j=-,+,c$, be the surface gravities. A \emph{(quasinormal) mode} is a frequency $\omega\in\C$ for which there is a perturbation $\propto e^{-i\omega t}$ that extends smoothly across the future event horizon and the future cosmological horizon. It decays at the rate $-\im\omega$. The smallest of these rates, $\alpha$, controls the regularity of perturbations at the Cauchy horizon: $\beta=\alpha/\kappa_-$ measures the decay outside against the blue shift inside. For scalar waves this was made precise by Hintz and Vasy \cite{HV}. It is the reason why modes with small $-\im\omega$ matter for strong cosmic censorship, see \cite{CCDHJ,DRS}.
+
+For the neutral scalar field Hintz \cite{Hi25} determined all modes of size $O(\kappa_-)$ close to extremality and conjectured that no others decay slowly. In the companion paper \cite{I} we proved this conjecture. There $\alpha/\kappa_-\to1$. Here we treat the linearised Einstein--Maxwell equations in the same way.
+
+\subsection{Results}\label{sec:results}
+After separation of variables the perturbations with angular momentum $\ell$ are described by the equations of Regge--Wheeler and Zerilli type found by Zerilli \cite{Ze}, Moncrief \cite{Mo} and Chandrasekhar \cite{Cha} for $\Lambda=0$, and with $\Lambda$ by Mellor and Moss \cite{MM} and Kodama and Ishibashi \cite{KI}. We use the form of the last. Let $z$ be the tortoise coordinate, $dz=dr/f$, and $L=\ell(\ell+1)$. The master equations are
+\begin{equation}\label{master}
+\psi_{zz}+(\omega^2-V)\psi=0 ,
+\end{equation}
+and the potentials for axial (vector type) perturbations are
+\begin{equation}\label{V}
+V_{\ell,\pm}=\frac f{r^2}\Bigl(L-\frac{q_\pm}r+\frac{4Q^2}{r^2}\Bigr),\qquad q_\pm=3M\mp\bigl(9M^2+4Q^2(L-2)\bigr)^{1/2} .
+\end{equation}
+There are two fields, $\Phi_-$ for $\ell\ge2$ and $\Phi_+$ for $\ell\ge1$. For $Q\to0$ they become the gravitational and the electromagnetic field. For $\ell=1$ only $\Phi_+$ is dynamical, with $q_+=0$ \cite[(4.33)]{KI}, and for $\ell=0$ there is no dynamical field. The polar (scalar type) perturbations are described in the same way by two other potentials $V^{\rm pol}_{\ell,\pm}$, see Section~\ref{sec:pol}. So there are four families of equations \eqref{master}. In this paper a \emph{mode} is a number $\omega$ for which \eqref{master} has, for one of them, a solution $\psi\ne0$ such that $e^{i\omega z}\psi$ is smooth in $r$ at $r_+$ and $e^{-i\omega z}\psi$ is smooth in $r$ at $r_c$.
+
+All statements are invariant under scaling. Theorem~\ref{T1} is formulated in units with $\Lambda=3$, where the holes with $r_-=r_+=r_0<r_c$ are those with $0<r_0<1/\sqrt6$.
+
+\begin{theorem}\label{T1} Let $\Lambda=3$, $0<r_1<r_2<1/\sqrt6$ and $C_0>0$. There are $N$ and $\delta>0$ with the following property. If $r_+\in[r_1,r_2]$ and $0<r_+-r_-<\delta$, then every mode with $-\im\omega\le C_0\kappa_-$, for either parity, both fields and any $\ell$, satisfies $|\re\omega|\le N\kappa_-$.
+\end{theorem}
+A form for strips of fixed width is Corollary~\ref{C5}.
+
+Now fix $\Lambda$ and $M$ with $0<\Lambda M^2<2/9$. There is exactly one $r_0\in(0,(2\Lambda)^{-1/2})$ with $M=r_0(1-\frac23\Lambda r_0^2)$, and there is a charge $Q_{\rm ext}=Q_{\rm ext}(\Lambda,M)>0$ for which $r_-=r_+=r_0<r_c$. For $|Q|<Q_{\rm ext}$ close to $Q_{\rm ext}$ the hole has three horizons. Put
+\begin{equation}\label{lam}
+h=1-2\Lambda r_0^2\in(0,1),\qquad \lambda_{\ell,\pm}=\half+\Bigl(\frac14+\frac{L+h\pm\sqrt{h^2+2L(1+h)}}h\Bigr)^{1/2}.
+\end{equation}
+This is the number $\frac12+(\frac14+\hat\eta_\pm)^{1/2}$ of \cite[(5.19), (5.21)]{DRS}, whose $\Xi$ is $1/h$. It is the scaling dimension of $\Phi_\pm$ in the near-horizon geometry $AdS_2\times S^2$ of the extremal hole.
+
+\begin{theorem}\label{T2} Let $0<\Lambda M^2<2/9$, and let $C_0>0$ be none of the numbers $\lambda_{\ell,\pm}+n$. As $|Q|\to Q_{\rm ext}$ with $\Lambda$ and $M$ fixed, the set of all $\omega/\kappa_-$, where $\omega$ is a mode with $-\im\omega<C_0\kappa_-$, converges, with multiplicity, to the set of all
+\[-i(\lambda_{\ell,-}+n),\ \ \ell\ge2,\qquad -i(\lambda_{\ell,+}+n),\ \ \ell\ge1,\qquad n=0,1,2,\dots,\]
+with imaginary part larger than $-C_0$; each parity contributes this set once. Close to extremality these modes are purely imaginary, and for given $\ell$, field and parity they are simple. No mode has $\im\omega\ge0$.
+\end{theorem}
+
+\begin{corollary}\label{C1} Let $0<\Lambda M^2<2/9$. The smallest of the numbers \eqref{lam} is $\lambda_*:=\lambda_{2,-}$. It satisfies $\lambda_*>2$, increases with $\Lambda M^2$, and
+\[\lambda_*=2+\tfrac85\Lambda M^2+O\bigl((\Lambda M^2)^2\bigr),\qquad \lambda_*\to\infty\ \text{ for }\ \Lambda M^2\to\tfrac29 .\]
+Let $\alpha$ be the infimum of $-\im\omega$ over all modes. If $|Q|\to Q_{\rm ext}$ with $\Lambda$ and $M$ fixed, then $\alpha/\kappa_-\to\lambda_*$. So there is $Q_1<Q_{\rm ext}$ with $\alpha>2\kappa_-$ for $Q_1<|Q|<Q_{\rm ext}$.
+\end{corollary}
+That $\Phi_-$ with $\ell=2$ gives the smallest number was observed in \cite{DRS}.
+
+\begin{theorem}\label{T3} Let $\Lambda=3$, let $r_+$ stay in a compact subset of $(0,1/\sqrt6)$, and let $d=r_+-r_-\to0$. Let $\rb=\half(r_++r_-)$ and let $\bar\lambda$ be the number $\lambda_{\ell,\pm}$ for $h=1-6\rb^2$. The mode near $-i\kappa_-(\bar\lambda+n)$ is $\omega=-i\gamma$ with
+\begin{equation}\label{first}
+\gamma=(\bar\lambda+n)\,\frac{2\kappa_+\kappa_-}{\kappa_++\kappa_-}\,\bigl(1+O(d^2)\bigr).
+\end{equation}
+In particular, for fixed $\Lambda$ and $M$ with $0<\Lambda M^2<2/9$ and $d=r_+-r_-\to0$,
+\begin{equation}\label{firstQ}
+\frac\alpha{\kappa_-}=\lambda_*\Bigl(1-\frac d2\Bigl[\frac2{r_0}+\frac1{r_c-r_0}-\frac1{3r_0+r_c}\Bigr]+O(d^2)\Bigr),
+\end{equation}
+where $r_c$ is taken at $Q=Q_{\rm ext}$. So $\alpha<\lambda_*\kappa_-$ close to extremality.
+\end{theorem}
+Stuchl\'ik and Zhidenko \cite{SZ} computed these modes numerically for small $\Lambda$ and fitted the leading correction as a factor $1+B(r_+-r_-)/r_+$ with $B$ close to $-1$ for all $\ell$, $n$ and both fields. For $\Lambda\to0$ the bracket in \eqref{firstQ} tends to $2/r_0$, which gives $B=-1$. The last two terms are the contribution of $\Lambda$.
+
+The last result concerns the Cauchy horizon. Let $u=t-z$ inside the black hole. Then $(u,r)$ and the angles are regular coordinates near the part of the Cauchy horizon that is reached by late waves from outside. A \emph{master field} is a function $\psi(t,r)$ with $\psi_{tt}-\psi_{zz}+V\psi=0$ for one of the potentials.
+
+\begin{theorem}\label{T4} Let $0<\Lambda M^2<2/9$ and let $k\ge0$ be an integer with $k<\lambda_*$; $k=2$ is always allowed. There is $Q_1<Q_{\rm ext}$ such that for $Q_1<|Q|<Q_{\rm ext}$ the following is true for all solutions with smooth initial data on a spacelike hypersurface that crosses the future event horizon and the future cosmological horizon.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] Every finite sum of master fields times spherical harmonics, of either parity, extends to the Cauchy horizon as a $C^k$ function of $u,r$ and the angles.
+\item[(b)] For every axial solution of the linearised Einstein--Maxwell equations that is a finite sum over $\ell\ge1$ there is a smooth infinitesimal change of coordinates in $r>r_-$ after which the components of the metric perturbation and of the perturbation of the potential extend as $C^k$ functions to the Cauchy horizon.
+\end{enumerate}
+Here the Cauchy horizon means its part $r=r_-$, $u\in\R$, without the bifurcation sphere and as far as it bounds the domain of dependence of the initial surface.
+\end{theorem}
+Theorem~\ref{T4} has an elementary proof, given the equations of \cite{KI}. For the whole perturbation, without restriction on the angular momenta and for both parities, we need more input from the literature.
+\begin{theorem}\label{TM} Let $0<\Lambda M^2<2/9$ and let $k\ge0$ be an integer with $k<\lambda_*$; $k=2$ is always allowed. There is $Q_1<Q_{\rm ext}$, depending on $\Lambda$, $M$ and $k$, such that the following holds for $Q_1<|Q|<Q_{\rm ext}$. Let $r_-<r_1<r_+$, and let $(\dot g,\dot A)$ be a smooth solution of the Einstein--Maxwell equations linearised at the Reissner--Nordstr\"om--de Sitter solution $(g,A)$, with smooth data on a compact spacelike hypersurface $\Sigma_0$ that crosses the future event horizon and the future cosmological horizon. Then there are $u_0$, a linearised Kerr--Newman--de Sitter solution $(\dot g_0,\dot A_0)$, a vector field $\mathcal V$ and a function $\chi$, smooth on $\{r_-<r\le r_1,\ u\ge u_0\}\times S^2$, such that the components in the coordinates $(u,r)$ and the angles of
+\[(\dot g,\dot A)-(\dot g_0,\dot A_0)+(\mathcal L_{\mathcal V}g,\ \mathcal L_{\mathcal V}A+d\chi)\]
+extend to $C^k$ functions on $\{r_-\le r\le r_1,\ u\ge u_0\}\times S^2$.
+\end{theorem}
+The proof in Section~\ref{sec:all} uses published theorems on the linearised equations in the exterior \cite{Hi18,HV16,HV18,Dy}. The meaning of $C^2$ here is this. There is \emph{one} gauge in which the perturbation is $C^2$ up to the Cauchy horizon; the vector field $\mathcal V$ and the function $\chi$ that lead to it may be singular there. The statement is about late times $u\ge u_0$, not about the bifurcation sphere, and about smooth data. For the metric this means that the linearised Christoffel symbols are $C^1$ and the linearised curvature is continuous. So at the linear level even the $C^2$ form of strong cosmic censorship fails for these black holes and smooth data, for every $\Lambda M^2$ between $0$ and $2/9$, as Dias, Reall and Santos \cite{DRS} found from the near-horizon geometry and by numerical calculations. By the last statement on $\lambda_*$ in Corollary~\ref{C1}, for every $k$ there are open sets of black holes for which Theorems~\ref{T4} and \ref{TM} hold with this $k$; this is their statement that the $C^r$ form is violated for any $r$.
+
+\subsection{The idea of the proof}
+Let $\omega=\sigma-i\gamma$ with $0<\gamma\le C_0\kappa_-$, and suppose that $\sigma/\kappa_-$ is very large. A mode grows at both ends of the real $z$-axis. We continue it to complex $z$ and follow it along a path that rises to the right, where it \emph{decays} at both ends because $\gamma/\sigma$ is small. One real identity for $\im(e^{i\beta}\bar\psi\psi_z)$, with a real function $\beta$ on the path, has a fixed sign if two inequalities hold, and then $\psi=0$. Which path works depends on $\ell$ and $\sigma$. There are four regimes for sequences with $\kappa_-\to0$:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(I)] $\sigma\to\infty$ and $\sigma^2\ge\eps_0L$: a straight path through the top of the barrier. At the top itself the zero-point energy of an oscillator, of order $\ell$, beats the width $\gamma\to0$ of the strip.
+\item[(II)] $\ell\to\infty$ and $\sigma^2\le\eps_0L$: a broken path from the barrier to each horizon shows that $|\psi|^2$ grows into the barrier from both sides, which is impossible.
+\item[(III)] $\ell$ bounded, $\sigma\to\sigma_*\in(0,\infty)$: the energy flux of a wave on the extremal hole would be outward at both horizons.
+\item[(IV)] $\ell$ bounded, $\sigma\to0$: a static solution would have to be regular at both horizons.
+\end{enumerate}
+This is the method of the companion paper \cite{I}. Three things are different. The potential contains the term $q_\pm/r$ with $q_\pm=O(\ell)$. It has to be shown that $V$ is positive, uniformly in $\ell$ and up to extremality; this needs no further transformation, because for $\Phi_-$ the bracket in \eqref{V} is smallest at the horizon and is at least $L/3$ there. And the exceptional case of the scalar field, $\ell=0$ with the constant solution, does not occur. We write out the proof in full, so that this paper can be read alone.
+
+For Theorem~\ref{T3} we use that $r_+$ and $r_-$ enter the equation symmetrically. The monodromy of the solutions around both horizons together is therefore an even function of $d$. For a mode it is the product of the two explicit factors $e^{-i\pi\gamma/\kappa_+}$ and $e^{-i\pi\gamma/\kappa_-}$, up to an error of order $d^{2\lambda-1}$.
+
+\subsection{What was known}\label{sec:known}
+\emph{The question.} Mellor and Moss \cite{MM,MM2} studied coupled gravitational and electromagnetic waves at the Cauchy horizon of a charged black hole in de Sitter space already in 1990. They gave numerical evidence that these waves can be regular there; we know this work through its abstract, the review of Chambers \cite{Ch} and \cite{DRS}. Brady, Moss and Myers \cite{BMM} pointed out that outgoing radiation close to the event horizon changes the conclusion; as explained in \cite{DRS}, this concerns data that are not smooth there.
+
+\emph{The prediction.} Dias, Reall and Santos \cite{DRS} found the numbers $\lambda_{\ell,\pm}$ from the near-horizon geometry, with the condition that the solution vanishes at the $AdS_2$ boundary, and compared them with computed modes. A combination of analytical and numerical calculations led them to the prediction that close to extremality the slowest mode is that of $\Phi_-$ with $\ell=2$, $n=0$. They concluded that near extremality smooth data give perturbations that are $C^2$ at the Cauchy horizon, and $C^r$ for any given $r$ if the black hole is also large enough. They showed, for the leading powers of $r-r_-$, which regularity of the metric a single mode allows in the best gauge. We prove this prediction: the numbers and the conclusion are theirs, the proof that no other mode decays as slowly is ours. For $\Lambda=0$ the numbers are $\lambda_{\ell,-}=\ell$ and $\lambda_{\ell,+}=\ell+2$. The numerical work of Stuchl\'ik and Zhidenko \cite{SZ} was described after Theorem~\ref{T3}.
+
+\emph{Theorems.} Hintz \cite{Hi18} proved that the coupled system on a Reissner--Nordstr\"om--de Sitter black hole has no modes with $\im\omega\ge0$ except the obvious ones, and nonlinear stability of the slowly rotating charged black holes. This paper is also the basis of our Section~\ref{sec:all}. Joykutty \cite{Jo} proved that scalar modes tending to $0$ exist close to extremality for a particular mass, and Hintz \cite{Hi25} determined all scalar modes of size $O(\kappa_-)$. For scalar waves whose data on the event horizon have compact support Costa and Gir\~ao \cite{CG} proved $C^\ell$ regularity at the Cauchy horizon under a condition on the surface gravities. For the scalar field see further \cite{I} and the references there.
+
+\emph{Small boxes of black holes, with computer assistance.} Independently, Perreault \cite{PeG} proved, for the coupled fields with $\ell\ge2$ and all black holes in one open box around $(|Q|/M,\Lambda M^2)=(1.0411,0.1797)$, that no mode has $\im\omega\ge-\frac35\kappa_-$, and concluded that master fields with finitely many angular momenta and smooth data are in $H^{11/10}_{\rm loc}$ up to the Cauchy horizon. On two other boxes they proved that a slow mode exists and that it is not smooth at the Cauchy horizon. Garman \cite{Ga} enclosed single modes. These results hold for explicit black holes; ours hold in the limit of extremal charge, without an explicit distance. Neither contains the other. The method of a monotone quantity along a complex path was used before in \cite{Ne,Pe,PeG}; see \cite[Section 1.4]{I} for the relation.
+
+\emph{Three horizons that nearly coincide.} The limit $\Lambda M^2\to2/9$, in which all three horizons merge, was studied by Coates. According to the abstract of \cite{Co1} no coupled mode with fixed $\ell$ stays at a bounded multiple of $\kappa_+$ there. In \cite{Co2} it is derived to leading order, with numerical support, that the slowest coupled modes decay at half the Lyapunov exponent of the photon sphere; a proof uniform in $\ell$ is named there as open.
+
+\emph{The nonlinear equations.} In a preprint of 26 December 2026 D'Ambrosio \cite{DA} gives a proof for the full Einstein--Maxwell equations without symmetry: for every $\Lambda>0$ and every finite $k\ge2$ there is a nonempty open set of smooth initial data on $S^1\times S^2$ whose maximal developments extend to the future, with metric and field of class $C^k$ that solve the equations. This is a statement on strong cosmic censorship itself, which ours is not. The data are close to those of a black hole with $r_+-r_-=\delta\eps r_+$ and $r_c-r_+=\eps r_+$, where first $\delta$ is chosen small, depending on $k$, and then $\eps$, depending on $\delta$; so $\Lambda M^2$ is close to $2/9$. The proof uses the stability theorem of Hintz \cite{Hi18} and a linear statement for all $\ell$ \cite[Proposition 4.1]{DA}: if $\eps\le\eps_0(\delta)$, then every mode solution of the linearised equations with $\omega\ne0$ and $0\le-r_+\im\omega\le c_0\eps^2$ is pure gauge, where $c_0>0$ does not depend on $\delta$ and $r_+\kappa_-$ is about $\delta\eps^2/3$. For these black holes this is more than the analogue of Theorem~\ref{TM}. We consider the other order of the limits: $\Lambda M^2$ is fixed, so $\eps$ stays away from $0$, and $\delta\to0$. Then the modes of Theorem~\ref{T2} lie in this strip, so this limit is not covered by \cite{DA}. Neither result contains the other, and our proofs do not use \cite{DA}.
+
+\emph{Other work.} For $\Lambda=0$ Giorgi \cite{Gi} proved the linear stability of subextremal Reissner--Nordstr\"om black holes and Apetroaie \cite{Ap} an instability of the coupled perturbations at the horizon of extremal ones. Dotti and Fern\'andez T\'io \cite{DF} proved pointwise bounds for the coupled perturbations in the exterior, with $\Lambda$. That the two parities have the same modes was proved for the larger family with rotation by Weller, Li, Wagle, Chen and Yunes \cite{WLW}. Numerical results for the coupled modes with rotation are in \cite{SGC}. For the conformal wave equation on the extremal hole $r_-=r_+<r_c$ Fang and Apetroaie \cite{FA} describe the asymptotics at late times. For the nonlinear equations with a neutral scalar field in spherical symmetry see the numerical work \cite{Lu} and the theorems in \cite{CGNS}. There the limit of $\alpha/\kappa_-$ is that of the scalar field, $1$ and not a number above $2$. Miguel \cite{Mi} showed that the frequencies of exterior and interior modes do not coincide for Reissner--Nordstr\"om--de Sitter black holes; compare Proposition~\ref{Psing}.
+
+We have not found an earlier proof of Theorems~\ref{T1} to \ref{TM}. We searched INSPIRE, the arXiv listings of October to December 2026, DataCite, zbMATH and GitHub on 26 December 2026, and again, except for zbMATH, on 30 December. The search was limited, and we make no claim of priority.
+
+\subsection{What is not shown}\label{sec:not}
+The results are about the \emph{linearised} Einstein--Maxwell equations on a \emph{fixed} black hole without rotation, for \emph{smooth} data. They do not say that strong cosmic censorship fails for the nonlinear equations; for these see \cite{DA}. For generic data of finite energy Dafermos and Shlapentokh-Rothman \cite{DS} proved blow-up at the Cauchy horizon for the scalar field at every subextremal charge, and \cite{DRS} discusses why the same is expected for the coupled equations. Rotation, charged matter and higher dimensions are not treated. For a separation of the coupled equations with rotation see \cite{HiKN,Yo,Zh}. In higher dimensions the exterior can be unstable \cite{DSa}. For rotating black holes without charge the conclusion is the opposite one \cite{DERS}.
+
+We take the master equations \eqref{master} from \cite{KI} and do not derive them. Theorem~\ref{TM} rests on the published theorems named in Section~\ref{sec:all}. One of them we need for a strip of a certain width, and we explain in Lemma~\ref{Lwidth} why the printed proofs give it.
+
+We do not claim that the regularity is optimal, that is, that $C^k$ fails for $k>\alpha/\kappa_-$. Dias, Reall and Santos \cite{DRS} also state that the $C^r$ form of the conjecture is respected if $\beta<r$. This needs that the part of the slowest mode that is not smooth at the Cauchy horizon is different from zero, which is open here. Perreault \cite{PeG} proved this for one mode on each of two boxes of black holes that are not close to extremality. Alipour \cite{Al} announces it for slow coupled modes in the ModMax theory at strong coupling; there we have read only the abstract. We show that it is small, of relative size $O(d^{2\lambda_*-1})$ if $\lambda_*$ is not an integer (Proposition~\ref{Psing}).
+
+The numbers $N$, $\delta$, $Q_1$ are not explicit, because the proof argues by contradiction with sequences. They are not uniform for $\Lambda M^2\to0$, where slow de Sitter modes exist \cite[Section 5.2]{DRS}, and we do not study the limit $\Lambda M^2\to2/9$, where the three horizons meet. ``Close to extremality'' cannot be omitted: for $\Lambda=3$, $r_+=0.3$, $r_-=0.28$ we find a mode of $\Phi_+$ with $\ell=1$ and $\omega/\kappa_-\approx11.84-1.79\,i$, which belongs to the photon sphere and decays more slowly than the near-extremal modes there (numerical).
+
+\section{The equations}\label{sec:eq}
+From here on $\Lambda=3$. We write $L=\ell(\ell+1)$, $\omega=\sigma-i\gamma$, $\kappa=\kappa_+$, and $C,c$ for positive constants that depend only on $r_1,r_2$ and may change from line to line. We often suppress the indices $\ell,\pm$.
+
+\subsection{The black holes}\label{sec:holes}
+With $s_0=r_-+r_++r_c$ we have
+\begin{equation}\label{f}
+f=\frac{(r-r_-)(r-r_+)(r_c-r)(r+s_0)}{r^2},\qquad r_-^2+r_+^2+r_c^2+r_-r_++r_-r_c+r_+r_c=1 .
+\end{equation}
+We use $r_+$ and $d=r_+-r_-$ as parameters and put $x=r-r_+$, so
+\[f=x(x+d)\,g(r),\qquad g(r)=\frac{(r_c-r)(r+s_0)}{r^2},\qquad \kappa=\frac{d\,g(r_+)}2,\qquad \kappa_-=\frac{d\,g(r_-)}2 .\]
+For $d=0$, $r_\pm=r_0$, we get $r_c=-r_0+\sqrt{1-2r_0^2}$, and $r_c>r_0$ means $r_0^2<1/6$; further
+\begin{equation}\label{ext}
+\frac M{r_0}=1-2r_0^2,\qquad \frac{Q^2}{r_0^2}=1-3r_0^2,\qquad h=1-6r_0^2\in(0,1).
+\end{equation}
+The function $r_0-2r_0^3$ is increasing on $(0,1/\sqrt6)$, and $\Lambda M^2=3M^2$ takes each value in $(0,2/9)$ once. The radius $r_c$ is a smooth function of $(r_+,d)$ for $r_+\in[r_1,r_2]$, $0\le d\le d_0$, with $d_0>0$ small, and $r_c-r_+\ge c$ there. We always assume $d\le d_0$, and make $d_0$ smaller when needed. We also use
+\begin{equation}\label{k}
+k_+:=r_+^2g(r_+)=(r_c-r_+)(r_++s_0)=1-6r_+^2+O(d)\in[c,1),\qquad\kappa=\frac{d\,k_+}{2r_+^2} .
+\end{equation}
+The surface gravity $\kappa_c$ is bounded below, and $\kappa_-/\kappa_+=g(r_-)/g(r_+)=1+O(d)$.
+
+Let $F=f/r^2=r^{-2}-2Mr^{-3}+Q^2r^{-4}-1$. Then $F'=-2r^{-3}(1-3M/r+2Q^2/r^2)$ has at most two zeros $r>0$. As $F$ vanishes at $r_-,r_+,r_c$, there is one in $(r_-,r_+)$ and one in $(r_+,r_c)$. The second one, $\rph$, is the radius of the photon sphere. It is a nondegenerate maximum, $F$ increases on $(r_+,\rph)$ and decreases on $(\rph,r_c)$, and this remains true for $d=0$. Let $F_*$ be the largest and $F_\circ>0$ the smallest value of $F(\rph)$ for $r_+\in[r_1,r_2]$, $0\le d\le d_0$.
+
+\subsection{The potentials}
+Let
+\[V=F\,B,\qquad B=B_{\ell,\pm}(r)=L-\frac{q_\pm}r+\frac{4Q^2}{r^2}.\]
+It is convenient to write $q_\pm=-(L-2)a_\pm$, where
+\begin{equation}\label{a}
+a_+=\frac{4Q^2}{3M+\Delta}>0\ (\ell\ge1),\qquad a_-=-\frac{3M+\Delta}{L-2}<0\ (\ell\ge2),\qquad \Delta=\bigl(9M^2+4Q^2(L-2)\bigr)^{1/2},
+\end{equation}
+are the roots of
+\begin{equation}\label{aroot}
+(L-2)a^2+6Ma-4Q^2=0 .
+\end{equation}
+For $\ell=1$ this equation is linear and has only the root $a_+=2Q^2/(3M)$, in agreement with the fact that there is only one field. (The limit $a_-\to-\infty$ would give $q=6M$. It belongs to the metric part of the perturbation, which for $\ell=1$ is a rotation and a change of coordinates. With $q=0$ the function $1/r$, the potential of a slowly rotating charged black hole, satisfies \eqref{master} for $\omega=0$ up to the source $-6Mf/r^4$ of the rotation; compare \cite[(4.32), (4.33)]{KI}.)
+
+\begin{lemma}\label{Lpos} There is $d_0=d_0(r_1,r_2)>0$ such that for $r_+\in[r_1,r_2]$, $0\le d\le d_0$, all $\ell$ and both fields $B\ge L/4$ on $[r_-,r_c]$. At $d=0$,
+\begin{equation}\label{Bhor}
+B_{\ell,\pm}(r_0)=L+h\pm S,\qquad S=\sqrt{h^2+2L(1+h)} .
+\end{equation}
+\end{lemma}
+\begin{proof} By \eqref{ext}, $4(1-3r_0^2)=2(1+h)$, $3(1-2r_0^2)=2+h$ and
+\[9(1-2r_0^2)^2+4(1-3r_0^2)(L-2)=(2+h)^2+2(1+h)(L-2)=S^2 .\]
+So at $d=0$, with $y=r_0/r\in(0,1]$,
+\[B_{\ell,\pm}=L-(2+h\mp S)\,y+2(1+h)\,y^2 ,\]
+and $y=1$ gives \eqref{Bhor}. For $\Phi_+$ we have $q_+\le0$ and $B\ge L$, for all $d$. For $\Phi_-$ we have $L\ge6$ and
+\[S^2-(2+3h)^2\ge h^2+12(1+h)-(2+3h)^2=8(1-h^2)>0 .\]
+Hence $dB/dy\le-(2+h+S)+4(1+h)=2+3h-S<0$: at $d=0$ the bracket $B$ is smallest at the horizon. With $\tau=1/L$ this smallest value, divided by $L$, is $1+\tau h-\sqrt{h^2\tau^2+2(1+h)\tau}$. It decreases in $\tau$, because $(h^2\tau+1+h)^2>h^2(h^2\tau^2+2(1+h)\tau)$. So it is at least its value for $L=6$, $\frac16(6+h-\sqrt{h^2+12h+12})$. This decreases in $h$ and is $\frac13$ for $h=1$. So $B\ge L/3$ for $d=0$ and $r\ge r_0$.
+
+Finally $B/L=1-(q_-/L)/r+4Q^2/(Lr^2)$ and
+\begin{equation}\label{qL}
+\frac{q_\pm}L=3M\tau\mp\bigl(9M^2\tau^2+4Q^2(\tau-2\tau^2)\bigr)^{1/2}
+\end{equation}
+are continuous functions of $(r,r_+,d,\tau)$ on a compact set with $\tau\in[0,\frac16]$. So $B\ge L/4$ on $[r_-,r_c]$ for $d\le d_0$ and small $d_0$.
+\end{proof}
+Let $\nu_d>0$ be defined, for $0\le d\le d_0$, by
+\begin{equation}\label{nud}
+\nu_d(\nu_d+1)=\frac{B(r_+)}{k_+} .
+\end{equation}
+For $d=0$ this is $\nu(\nu+1)=(L+h\pm S)/h$, so $\nu+1=\lambda_{\ell,\pm}$. For $d>0$, $\nu_d+1=\lambda_{\ell,\pm}+O(d)$ with $h=1-6r_+^2$ in \eqref{lam}.
+
+\subsection{The smallest number}\label{sec:min}
+\emph{Proof of the statements on $\lambda_*$ in Corollary~\ref{C1}.} The function $L+h-S$ increases with $L\ge1$, since $S>1+h$ there, and so does $L+h+S$. So we have to compare $L=6$ for $\Phi_-$ with $L=2$ for $\Phi_+$. In the second case $S=h+2$, and $6+h-\sqrt{h^2+12h+12}<4+2h$ is true because $2-h<\sqrt{h^2+12h+12}$. So $\lambda_{2,-}$ is the smallest number. With $t=1/h>1$ and $\nu=\lambda_{2,-}-1$,
+\[\nu(\nu+1)=1+6t-\sqrt{1+12t+12t^2},\qquad \frac{d}{dt}\,\nu(\nu+1)=6\Bigl(1-\frac{1+2t}{\sqrt{1+12t+12t^2}}\Bigr)>0 .\]
+At $t=1$ the value is $2$, that is $\nu=1$, and the derivative is $\frac{12}5$. Since $t$ increases with $r_0$ and with $\Lambda M^2$, $\lambda_*>2$ and $\lambda_*$ increases. For $\Lambda M^2\to0$ we have $t-1=6r_0^2(1+O(r_0^2))=2\Lambda M^2(1+O(\Lambda M^2))$ and $d\nu/dt=\frac{12}5/(2\nu+1)=\frac45$ at $t=1$. This gives the expansion. For $t\to\infty$, $\nu^2\sim(6-2\sqrt3)\,t\to\infty$.\qed
+
+\subsection{Polar perturbations}\label{sec:pol}
+Let $a=a_\pm$ and
+\begin{equation}\label{W}
+\Upsilon(r)=-\frac{a\,f}{r(r-a)}-\frac L{2a} .
+\end{equation}
+\begin{lemma}\label{Ldar} With $\Upsilon_z=f\Upsilon'$ we have $V_{\ell,\pm}=\Upsilon^2-\Upsilon_z-L^2/(4a^2)$.
+\end{lemma}
+\begin{proof} Put $D=r(r-a)$. The right side is $a^2f^2/D^2+Lf/D+af(f/D)'$, that is
+\[\frac f{D^2}\bigl[a^2f+LD+af'D-af(2r-a)\bigr]=\frac f{r^2(r-a)}\bigl[Lr-a(2f-rf')\bigr],\qquad 2f-rf'=2-\frac{6M}r+\frac{4Q^2}{r^2} .\]
+In the last expression $\Lambda$ has dropped out. On the other side,
+\[(r-a)\Bigl(L+\frac{(L-2)a}r+\frac{4Q^2}{r^2}\Bigr)=Lr-2a+\frac{4Q^2-(L-2)a^2}r-\frac{4aQ^2}{r^2} ,\]
+and $4Q^2-(L-2)a^2=6Ma$ by \eqref{aroot}. The two brackets agree.
+\end{proof}
+The potentials of the polar perturbations are
+\begin{equation}\label{Vpol}
+V^{\rm pol}_{\ell,\pm}=\Upsilon^2+\Upsilon_z-\frac{L^2}{4a_\pm^2}=V_{\ell,\pm}+2\Upsilon_z .
+\end{equation}
+This is due to Chandrasekhar for $\Lambda=0$ and to \cite{MM}, \cite[(4.11)--(4.14)]{DRS}, \cite[Section 2]{PeG} for $\Lambda>0$. The program \texttt{identities.py} checks, as an identity between rational functions, that \eqref{Vpol} is the potential $V_{S\pm}$ of \cite[(5.60)--(5.63)]{KI} for four spacetime dimensions. The function $\Upsilon$ is smooth on $[r_-,r_c]$ for small $d$: this is clear if $a<0$, and $0<a_+\le2Q^2/(3M)$, which at $d=0$ is $\frac23r_0(1-3r_0^2)/(1-2r_0^2)<\frac23r_0$.
+
+Let $\psi_+$ and $\psi_c$ be the solutions of \eqref{master} for which $e^{i\omega z}\psi_+$ is smooth at $r_+$ and $e^{-i\omega z}\psi_c$ is smooth at $r_c$, with the value $1$ of these functions at the respective horizon. They are unique and depend analytically on $\omega$ as long as $i\omega/\kappa_+$, $i\omega/\kappa_c$ are not in $\{1,2,\dots\}$. Let $W(\omega)=\psi_{+,z}\psi_c-\psi_+\psi_{c,z}$. Except for the numbers just mentioned, the modes are the zeros of $W$.
+\begin{lemma}\label{Liso} The function $W$ is the same for $V_{\ell,\pm}$ and $V^{\rm pol}_{\ell,\pm}$.
+\end{lemma}
+\begin{proof} Let $E=\omega^2+L^2/(4a^2)$. If $\psi$ solves the axial equation, then $\chi=\psi_z+\Upsilon\psi$ satisfies $\chi_z-\Upsilon\chi=-E\psi$ by Lemma~\ref{Ldar}, and therefore the polar equation. For two solutions $\chi_{1,z}\chi_2-\chi_1\chi_{2,z}=E\,(\psi_{1,z}\psi_2-\psi_1\psi_{2,z})$. Smoothness at a horizon is preserved because $\partial_z=f\partial_r$. At both horizons $\Upsilon=\Upsilon_0:=-L/(2a)$, so $\psi_+$ and $\psi_c$ are mapped to $(\Upsilon_0-i\omega)\psi_+^{\rm pol}$ and $(\Upsilon_0+i\omega)\psi_c^{\rm pol}$. As $(\Upsilon_0-i\omega)(\Upsilon_0+i\omega)=E$, the two Wronskians agree where $E\ne0$, and by analyticity everywhere.
+\end{proof}
+So the two parities have the same modes with the same multiplicity, where the multiplicity is the order of the zero of $W$ (in the exceptional cases of the function \eqref{Wt} below, for which the lemma holds as well). \emph{From now on we consider only the axial potentials} \eqref{V}.
+
+\subsection{No modes in the closed upper half plane}
+\begin{lemma}\label{L1} If $\omega$ is a mode and $d\le d_0$, then $\im\omega<0$. If $\omega$ is a mode, so is $-\bar\omega$.
+\end{lemma}
+\begin{proof} By Lemma~\ref{Lpos}, $V>0$ on $(r_+,r_c)$. If $\im\omega>0$, then $\psi,\psi_z$ decay exponentially for $z\to\pm\infty$, and $\omega^2\int|\psi|^2dz=\int(|\psi_z|^2+V|\psi|^2)dz>0$. So $\omega^2>0$, a contradiction. If $\omega\ne0$ is real, $\im(\bar\psi\psi_z)$ is constant. It has the sign of $-\omega$ at $z\to-\infty$ and that of $\omega$ at $z\to\infty$ unless $\psi=0$. For $\omega=0$ we have $\psi_z=f\psi_r\to0$ at both ends, and the same integration gives $\psi=0$. The last statement follows by complex conjugation.
+\end{proof}
+With Lemma~\ref{Liso} this holds for the polar equations too. So we may assume $\gamma>0$, and $\sigma\ge0$.
+
+\section{Tools}\label{sec:tools}
+\subsection{The identity}\label{sec:id}
+On the real axis we use
+\begin{equation}\label{G}
+\G:=\re(\bar\psi\psi_z),\qquad \G_z=|\psi_z|^2+(V-\re\omega^2)|\psi|^2 .
+\end{equation}
+The coefficients of \eqref{master} are analytic functions of $r$ for $r\ne0$. So the solutions extend analytically to every simply connected region of the complex $z$-plane to which $r(z)$ extends analytically with $r\ne0$.
+\begin{lemma}\label{L2} Let $z(s)$ be a continuous, piecewise $C^1$ path with $|z'|=1$, $z'=e^{i\phi}$, in such a region, and let $\beta,\eta$ be real, continuous, piecewise $C^1$ functions of $s$. For a solution $\psi$ of \eqref{master} let
+\[\E=\im\bigl(e^{i\beta}\bar\psi\psi_z\bigr)-\eta|\psi|^2,\qquad K=\sin(\phi-\beta),\qquad P=\im\bigl(e^{i(\phi+\beta)}(\omega^2-V)\bigr).\]
+Then $\E'=-\bigl\{K|\psi'|^2+(P+\eta')|\psi|^2-\beta'\re(e^{i(\beta-\phi)}\bar\psi\psi')+2\eta\re(\bar\psi\psi')\bigr\}$, and $\E'<0$, unless $\psi=0$, wherever
+\begin{equation}\label{cond}
+K>0\qquad\text{and}\qquad K\,(P+\eta')>\bigl(|\eta|+\half|\beta'|\bigr)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof} We have $\psi'=e^{i\phi}\psi_z$ and $(\psi_z)'=-e^{i\phi}(\omega^2-V)\psi$. So the derivative of $\im(e^{i\beta}\bar\psi\psi_z)$ is the imaginary part of
+$i\beta'e^{i(\beta-\phi)}\bar\psi\psi'+e^{i(\beta-\phi)}|\psi'|^2-e^{i(\beta+\phi)}(\omega^2-V)|\psi|^2$. This gives the formula, and \eqref{cond} is the condition that the quadratic form $K|\psi'|^2+(P+\eta')|\psi|^2-(2|\eta|+|\beta'|)|\psi||\psi'|$ is positive definite. At corners $\E$ is continuous, because it contains $\psi_z$ and not $\psi'$.
+\end{proof}
+For a real path, $\beta=-\pi/2$ and $\eta=0$ we have $\E=-\G$.
+
+\subsection{Coordinates near the horizons}\label{sec:coord}
+\emph{Event horizon.} Let $y=\frac1{2\kappa}\log\frac x{x+d}$, that is $dy=dr/(x(x+d)g(r_+))$ and $x=d/(e^{-2\kappa y}-1)$, for $\re y<0$. With $\kappa y=-(p+iq)$, $p>0$, we get
+\begin{gather}
+x(x+d)=\frac{d^2}{4\sinh^2(p+iq)},\qquad |x|\le\frac d{e^{2p}-1}\le\frac1{g(r_+)|\re y|},\label{xy}\\
+V=\frac{\kappa^2\,\nu_d(\nu_d+1)}{\sinh^2(p+iq)}\,(1+e_1(x)),\qquad \frac{dz}{dy}=\frac{g(r_+)}{g(r)}=1+e_2(x).\label{left}
+\end{gather}
+\emph{Cosmological horizon.} Let $X=r_c-r=e^{-2\kappa_cy}$. Then
+\begin{equation}\label{right}
+V=\frac{2\kappa_cB(r_c)}{r_c^2}\,e^{-2\kappa_cy}(1+\tilde e_1(X)),\qquad \frac{dz}{dy}=1+\tilde e_2(X).
+\end{equation}
+Here $e_j,\tilde e_j$ are analytic for small arguments, real for real ones, and bounded by $C$ times the modulus of the argument, uniformly in $r_+\in[r_1,r_2]$, $d\in[0,d_0]$ \emph{and} $\ell$: the functions $B(r)/B(r_+)$ and $B(r)/B(r_c)$ are bounded and analytic near the horizons, uniformly in $\ell$, by Lemma~\ref{Lpos} and \eqref{qL}. For $d\to0$ the coordinate $x$ becomes $-1/(g(r_+)y)$. By \eqref{xy} there is $Y_0$ such that $|dz/dy-1|\le1/10$ for $\re y<-Y_0$, and also for $\re y>Y_0$ at the other horizon. On these half planes the map $y\mapsto z$ is analytic and injective, so paths may be prescribed in either coordinate. For $|\im y|\le|\re y|$ we have
+\begin{equation}\label{zy}
+|z-y|\le C\log(2+|y|)\ \text{ at the event horizon},\qquad |z-y|\le C\ \text{ at the cosmological horizon}.
+\end{equation}
+For $0\le q<\pi/2$ let $\chi=2\arctan(\coth p\,\tan q)$. Then
+\begin{equation}\label{chi}
+|\sinh(p+iq)|^2=\sinh^2p+\sin^2q,\quad \arg\sinh^{-2}(p+iq)=-\chi,\quad \chi\ge2\max\bigl(q,\arctan\tfrac qp\bigr),
+\end{equation}
+because $\coth p\ge\max(1,1/p)$ and $\tan q\ge q$; and $\chi=\pi$ at $q=\pi/2$. Finally, for $v=p+iq$ with $p>0$, $|q|\le p/10$,
+\begin{equation}\label{coth}
+\re(v\coth v)=\frac{p\sinh2p+q\sin2q}{\cosh2p-\cos2q}\ge\tfrac9{10}\,p\coth p\ge\tfrac9{20}(1+p),\qquad |v\coth v|\le2(1+p).
+\end{equation}
+
+\subsection{One maximum for large \texorpdfstring{$\ell$}{l}}
+For $\Phi_\pm$ write $V=L\tilde F$, $\tilde F=Fb$, $b=B/L$. By \eqref{qL}, $b=1+O(1/\ell)$ with all derivatives in $r$, uniformly in the parameters and in a complex neighbourhood of $[r_-,r_c]$.
+\begin{lemma}\label{Lmax} There is $\ell_0$ such that for $\ell\ge\ell_0$ and $0\le d\le d_0$ the function $V$ has exactly one critical point $r_\ell$ in $(r_+,r_c)$. It is a nondegenerate maximum, and $r_\ell\to\rph$ for $\ell\to\infty$, uniformly in the parameters.
+\end{lemma}
+\begin{proof} We have $\tilde F'=F'b+Fb'$ with $b'=O(1/\ell)$. Near $r_+$, $F'\ge c(2x+d)$ and $F\le Cx(2x+d)$, so $\tilde F'>0$ for $x>0$ and large $\ell$. Near $r_c$, $F'\le-c$ and $\tilde F'<0$. Between these neighbourhoods $|F'|\ge c$ outside a neighbourhood of $\rph$, in which $\tilde F''<0$. So $\tilde F'$ changes its sign exactly once.
+\end{proof}
+We take $\ell_0$ so large that also $\frac9{10}\le b\le\frac{11}{10}$ on $[r_-,r_c]$ for $\ell\ge\ell_0$. The coordinate $z$ is normalised by $z=0$ at $r_\ell$ for $\ell\ge\ell_0$ and at $\rph$ for $\ell<\ell_0$.
+
+\subsection{Reduction to four regimes}\label{sec:red}
+Suppose that Theorem~\ref{T1} is false for some $r_1,r_2,C_0$. Then there is a sequence of black holes with $r_+\in[r_1,r_2]$ and $d\to0$, and of modes $\omega=\sigma-i\gamma$ of the axial equations with $\gamma\le C_0\kappa_-$ and $\sigma/\kappa_-\to\infty$. We do not write the index of the sequence. By Lemma~\ref{L1}, $\gamma>0$. Since $\kappa_-/\kappa\to1$,
+\begin{equation}\label{lim}
+d\to0,\qquad \gamma>0,\qquad \gamma\to0,\qquad \frac\gamma\sigma\to0,\qquad \frac\sigma\kappa\to\infty .
+\end{equation}
+\emph{Only \eqref{lim} will be used.} In particular $\omega$ is not purely imaginary, $\arg\omega^2\to0$ and $|\omega^2|/\sigma^2\to1$. After passing to a subsequence, $r_+\to r_0\in[r_1,r_2]$ and all members have the same field $\Phi_+$ or $\Phi_-$. Let $\eps_0\in(0,F_\circ/50]$ be a constant that depends only on $r_1,r_2$; it will be fixed in \eqref{eps0}. For a further subsequence one of the following holds:
+
+(I) $\sigma\to\infty$ and $\sigma^2\ge\eps_0L$;\quad (II) $L\to\infty$ and $\sigma^2\le\eps_0L$;\quad (III) $\ell$ is constant, $\sigma\to\sigma_*\in(0,\infty)$;\quad (IV) $\ell$ is constant, $\sigma\to0$.
+
+These are all cases: if $L$ is unbounded we have (II) or $\sigma\to\infty$ and (I); if $L$ is bounded and $\sigma$ unbounded we have (I); otherwise (III) or (IV). We show that each of them is impossible. The words ``for large index'' are omitted; $o(1)$ refers to the index.
+
+\section{Regime I: at the top of the barrier and above it}\label{sec:I}
+The path is $z=se^{i\theta}$, $s\in\R$, see Figure~\ref{fig}. The angle $\theta$ is small and fixed, \emph{before} the index tends to infinity.
+
+\begin{figure}[ht]\centering
+\input{figure.tex}
+\caption{The two kinds of paths. Left: regime I, the axis of the tortoise coordinate $z$ turned about the maximum of the potential by a fixed angle $\theta$ (enlarged). Right: regime II at the event horizon, in the coordinate $\kappa y$, for $\kappa\rho_1=1$ (vertical scale enlarged five times). Segment 1 is on the real axis inside the barrier, $\beta$ turns there from $-\pi/2$ to $-\beta_0$. The segments 2 and 3 have the slopes $t_1,t_2$ of \eqref{const}. On both paths the outgoing solution decays towards the horizons. Except for one label the same figure is in \cite{I}.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{L3} There are $\theta_1\in(0,1/20]$, $S_1\ge2$, $c_1>0$, $C$ and $\ell_0$, depending only on $r_1,r_2,\eps_0$, and for every $\theta\in(0,\theta_1]$ a number $d_1(\theta)>0$, such that for $r_+\in[r_1,r_2]$ and $0<d\le d_1(\theta)$ the function $r(z)$ extends analytically, without zeros, to a neighbourhood of the sector $\{se^{i\vartheta}:s\in\R,0\le\vartheta\le\theta\}$, and on the path $z=se^{i\theta}$ we have $|V|\le CL$ for all $\ell$ and, for $\ell\ge\ell_0$:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] $-\im\tilde F\ge c_1\theta s^2$ for $|s|\le S_1+1$;
+\item[(b)] $|\tilde F|\le\eps_0/3$ for $|s|\ge S_1$, and $|\tilde F|\le\frac32F_*$ for all $s$;
+\item[(c)] $-\im\tilde F\ge-\eps_0\theta/16$ for all $s$.
+\end{enumerate}
+\end{lemma}
+The order of the choices matters: $S_1$ depends on $\eps_0$, $c_1$ on $S_1$, $\theta_1$ on $S_1$ and $c_1$, and only $d_1$ depends on $\theta$.
+\begin{proof} \emph{Large $|s|$.} For $|s|\ge S_0$ and small $\theta$ the sector is covered by the coordinates of Section~\ref{sec:coord}, where $r$ is an explicit analytic function of $y$; and $|\im y|\le2\theta|\re y|$ by \eqref{zy}, if $S_0$ is large, since $\partial_\vartheta\arg y=\re(zy_z/y)$. By \eqref{left}, \eqref{right}, \eqref{chi} and $\nu_d(\nu_d+1)\le CL$ we have $|V|\le CL/s^2$ for $s\le-S_0$ and $|V|\le CLe^{-cs}$ for $s\ge S_0$, uniformly in $d$, $\theta$ and $\ell$. We choose $S_1\ge\max(S_0,2)$ such that the first part of (b) holds.
+
+\emph{Bounded $|s|$.} For $|s|\le S_1+1$ and small $\theta$ the solution $r(z)$ of $dr/dz=f(r)$ with $r(0)=r_\ell$ or $r(0)=\rph$ is analytic, uniformly in the parameters, $d=0$ included, and stays away from the horizons. So $|V|\le CL$ there. For $\ell\ge\ell_0$ the function $\im\tilde F(se^{i\theta})/(\theta s^2)$ extends continuously to $\theta=0$, with the value $\tilde F_z(s)/s$, and to $s=0$, with the value $\tilde F_{zz}(0)\sin(2\theta)/(2\theta)$. By \eqref{qL} it is also continuous in $L^{-1/2}\in[0,(\ell_0^2+\ell_0)^{-1/2}]$. As $\tilde F_z(s)/s<0$ and $\tilde F_{zz}(0)<0$ by Lemma~\ref{Lmax}, compactness gives (a) with some $c_1$ for all $\theta\le\theta_1$. For small $\theta_1$ also $|\tilde F(se^{i\theta})|\le\frac32F_*$ for $|s|\le S_1$, since $b\le\frac{11}{10}$ on the real axis.
+
+\emph{(c).} For $|s|\le S_1+1$ this follows from (a). Let $|s|\ge S_1$ and $A=-\arg\tilde F(se^{i\theta})$, where the argument is continuous and $0$ at $\theta=0$. Since $\partial_\vartheta\log\tilde F(se^{i\vartheta})=iz\tilde F_z/\tilde F$, we have $A=-\int_0^\theta\re(z\tilde F_z/\tilde F)d\vartheta$. At the event horizon let $v=-\kappa y$. By \eqref{left}, $\log\tilde F$ is $-2\log\sinh v$ plus a constant and an analytic function of $x$ with bounded derivative, and $x_y=O(|y|^{-2})$. With \eqref{zy} this gives
+\[\frac{z\tilde F_z}{\tilde F}=-2v\coth v\,(1+o_{S_0}(1)),\]
+where $o_{S_0}(1)\to0$ for $S_0\to\infty$ uniformly in $d$ and $\ell$. So by \eqref{coth} $c\theta(1+\kappa|s|)\le A\le C\theta(1+\kappa|s|)$, if $S_0$ is large. As long as $A\le\frac34\pi$ we have $-\im\tilde F=|\tilde F|\sin A\ge0$. Otherwise $\kappa|s|\ge c/\theta-1\ge1$, if $\theta_1$ is small, and then $|\tilde F|\le C\kappa^2\le\eps_0\theta/16$ for $d\le d_1(\theta)$. At the cosmological horizon $z\tilde F_z/\tilde F=-2\kappa_cz(1+o_{S_0}(1))$ and $c\theta s\le A\le C\theta s$. For $A\le\frac34\pi$ again $-\im\tilde F\ge0$, and otherwise $s\ge c/\theta$ and $|\tilde F|\le Ce^{-c/\theta}\le\eps_0\theta/16$ for $\theta\le\theta_1$, if $\theta_1$ is small.
+\end{proof}
+
+We fix $\theta=\theta_1$. By \eqref{lim}, $\gamma\cos\theta<\half\sigma\sin\theta$. A mode $\psi$ is $e^{-i\omega z}$ times a bounded function on the part of the sector near the event horizon and $e^{i\omega z}$ times a bounded function near the other one. So $\psi$ and $\psi_z$ are $O(e^{-|s|\sigma\sin\theta/2})$ on the path, and $\E\to0$ for $s\to\pm\infty$ if $\eta$ has compact support. If \eqref{cond} holds on the whole path, $\E'<0$ and therefore $\psi=0$, a contradiction. It remains to choose $\beta$ and $\eta$.
+
+\emph{I.1. Let $\sigma^2\ge(8F_*+1)L$ for a subsequence, or let $\ell<\ell_0$.} We take $\beta=\eta=0$. Then $K=\sin\theta$ and
+\[P=\sin\theta\,(\re\omega^2-\re V)-\cos\theta\,(\im V+2\sigma\gamma).\]
+If $\ell<\ell_0$, then $V$ is bounded and $\sigma\to\infty$, so $P\ge\half\sigma^2\sin\theta>0$. If $\ell\ge\ell_0$, then $|V|\le\frac32F_*L\le\frac3{16}\sigma^2$ and $-\im V\ge-\eps_0\theta L/16\ge-\theta\sigma^2/16$, and again $P\ge\half\sigma^2\sin\theta$. So \eqref{cond} holds.
+
+\emph{I.2. Let $\eps_0L\le\sigma^2\le(8F_*+1)L$ and $\ell\ge\ell_0$.} Then $L\to\infty$. Let $\vartheta(s)=0$ for $|s|\le S_1$, $\vartheta=\theta$ for $|s|\ge S_1+1$, linear between, and $\beta=\vartheta-\theta$. Then $\phi+\beta=\vartheta$ and $K=\sin(2\theta-\vartheta)\ge\sin\theta$, $K=\sin2\theta\ge\theta$ for $|s|\le S_1$. With
+\[m=\tfrac14(c_1L)^{1/2}\to\infty\]
+let $\eta=\theta ms$ for $|s|\le1$, $\eta=\theta m(2-|s|)s/|s|$ for $1\le|s|\le2$ and $\eta=0$ for $|s|\ge2$. We have $P=\im(e^{i\vartheta}\omega^2)-L\im(e^{i\vartheta}\tilde F)$.
+
+\emph{$|s|\le1$.} By Lemma~\ref{L3}, $P\ge c_1\theta Ls^2-2\sigma\gamma$, and $\eta'=\theta m$. So
+\[\frac{K(P+\eta')}{\theta^2}\ \ge\ c_1Ls^2+m-\frac{2\sigma\gamma}\theta,\qquad \frac{\eta^2}{\theta^2}=m^2s^2=\tfrac1{16}c_1Ls^2 .\]
+So \eqref{cond} follows from $m>2\sigma\gamma/\theta$. This holds, because $\sigma\le CL^{1/2}\le C'm$, $\gamma\to0$ and $\theta$ is fixed. (At $s=0$ the term $\eta'=\theta m$ is the only positive one. It is the zero-point energy of the oscillator with which \eqref{master} is approximated at the maximum of $V$, and the condition says that this energy is larger than the width $\gamma$ of the strip. If $\gamma$ were of the size of the Lyapunov exponent of the photon orbits, the condition would have to fail, because the photon sphere has modes there.)
+
+\emph{$1\le|s|\le2$.} Now $(P+\eta')/\theta\ge c_1L-m-o(m)=c_1L(1-o(1))$ and $\eta^2/\theta^2\le m^2=\frac1{16}c_1L$. So \eqref{cond} holds.
+
+\emph{$2\le|s|\le S_1$.} Here $\eta=\beta'=0$ and $P\ge4c_1\theta L(1-o(1))>0$.
+
+\emph{$S_1\le|s|\le S_1+1$.} We have $|V|\le\eps_0L/3\le\sigma^2/3<\re\omega^2$, so the real part of $\omega^2-V$ is positive, and
+\[P\ge\sin\vartheta\,(\re\omega^2-|V|)+\cos\vartheta\,(-\im V)-2\sigma\gamma\ge\half c_1\theta L-o(L).\]
+\emph{$|s|\ge S_1+1$.} Here $\vartheta=\theta$, and by (b), (c), with $\eps_0L\le\sigma^2$,
+\[P\ge\sin\theta\,\sigma^2\bigl(\tfrac23-o(1)\bigr)-\tfrac1{16}\theta\sigma^2-2\sigma\gamma\ge\half\theta\sigma^2 .\]
+In the last two cases $P\to\infty$ while $\beta'^2\le\theta^2$ and $K\ge\sin\theta$, so \eqref{cond} holds. Regime I is impossible.
+
+\section{Regime II: below the top of the barrier}\label{sec:II}
+Now $L\to\infty$ and $\sigma^2\le\eps_0L$; $\sigma$ may be bounded or not, and it may tend to $0$, but $\sigma/\kappa\to\infty$. By \eqref{G}, $\G$ increases where $V\ge\re\omega^2$. We show that $\G(\psi_+)>0$ and $\G(\psi_c)<0$ at $z=0$. If $\omega$ is a mode, $\psi_+$ and $\psi_c$ are proportional, a contradiction. (By \eqref{lim}, $\omega$ is not imaginary, so $\psi_\pm$ are defined.)
+
+\emph{Constants.} Let
+\begin{equation}\label{const}
+\beta_0=\tfrac1{10},\qquad t_1=\tan\tfrac{\beta_0}2=0.0500\ldots,\qquad t_2=\tan\tfrac{5\beta_0}4=0.1256\ldots .
+\end{equation}
+Let $x_1>0$ be so small that $|e_j(x)|\le\frac1{1000}$ for $|x|\le x_1$ and $|\tilde e_j(X)|\le\frac1{1000}$ for $|X|\le x_1$, and that at real points $x\le x_1$ implies $\re y<-Y_0$ (for small $d$) and $X\le x_1$ implies $\re y>Y_0$. On the real axis $\tilde F\ge cx^2$ for $r_+<r\le r_\ell$ and $\tilde F\ge cX$ for $r_\ell\le r<r_c$. So there is $\eps_0\in(0,F_\circ/50]$, depending only on $r_1,r_2$, with
+\begin{equation}\label{eps0}
+\tilde F\le40\eps_0\ \Longrightarrow\ x\le\tfrac1{20}x_1\ (r\le r_\ell),\qquad X\le\tfrac1{20}x_1\ (r\ge r_\ell).
+\end{equation}
+This is the constant used in Section~\ref{sec:red}. Since $40\sigma^2\le40\eps_0L\le\frac45LF_\circ<\frac9{10}LF_\circ\le V(r_\ell)$, there is exactly one real point on each side of $z=0$ with $V=40\sigma^2$, and \eqref{eps0} applies to it.
+
+On the paths below $|x|\le x_1$ or $|X|\le x_1$. Then $\phi$ is the angle of the path in the $y$-plane up to $\frac1{1000}$, and $\arg V$ is $-\chi$ up to $\frac1{1000}$, where at the cosmological horizon we write $\chi=2\kappa_c\im y$. If the slope of the path in the $y$-plane is $\tan\varphi$, then
+\begin{equation}\label{KP}
+K=\sin(\varphi-\beta+\epsilon'),\qquad P=|\omega^2|\sin(\varphi+\beta+\epsilon'')+|V|\sin(\chi-\varphi-\beta+\epsilon'''),
+\end{equation}
+where $\epsilon',\epsilon'',\epsilon'''$ have modulus at most $\frac5{1000}=\beta_0/20$. We also use $\sigma^2(1-o(1))\le|\omega^2|\le1.01\sigma^2$.
+
+\begin{lemma}\label{L4} There is a real point $y_b<0$ with $V\ge40\sigma^2$ on the real interval from $y_b$ to $z=0$, and $\G(\psi_+)>0$ at $y_b$.
+\end{lemma}
+\begin{proof} Let $y=-\rho_1$ be the point with $V=40\sigma^2$ to the left of $z=0$. Put
+\[p_1=\kappa\rho_1,\qquad l_1=\min(\rho_1,1/\kappa),\qquad l_b=\min(\half\rho_1,1/\kappa),\qquad y_b=-(\rho_1-l_b).\]
+The path is $y=-(\rho+iT(\rho))$, with $\rho$ decreasing from $\infty$ to $\rho_1-l_b$, in three segments:
+\begin{align*}
+&\text{3:}\ \rho\ge\rho_1+l_1, && T=t_1l_1+t_2(\rho-\rho_1-l_1), && \beta=-\beta_0;\\
+&\text{2:}\ \rho_1\le\rho\le\rho_1+l_1, && T=t_1(\rho-\rho_1), && \beta=-\beta_0;\\
+&\text{1:}\ \rho_1-l_b\le\rho\le\rho_1, && T=0, && \beta\text{ linear, }-\beta_0\text{ at }\rho_1\text{ and }-\tfrac\pi2\text{ at }\rho_1-l_b.
+\end{align*}
+By \eqref{xy}, $|x|\le d/(e^{2p}-1)$, which is largest at $y_b$. Since $\kappa(\rho_1-l_b)=p_1-\min(\half p_1,1)$, the quotient $(e^{2p_1}-1)/(e^{2\kappa(\rho_1-l_b)}-1)$ is $e^{p_1}+1\le e^2+1$ for $p_1\le2$, and decreasing in $p_1$ for $p_1\ge2$. So $|x|\le(e^2+1)\frac1{20}x_1\le x_1$ on the path.
+
+We verify \eqref{cond} with $\eta=0$. On segments 2 and 3 $\beta'=0$, and only $K,P>0$ is needed.
+
+\emph{Segment 2.} Here $\varphi=\beta_0/2$, $K=\sin(\frac32\beta_0+\epsilon')>0$. With $p=\kappa\rho$, $q=\kappa T$ we have $p_1\le p\le p_1+\min(p_1,1)$, so $\sinh p\le2\cosh(1)\sinh p_1\le3.09\sinh p_1$; and $\sin q\le t_1\min(p_1,1)\le t_1\sinh p_1$. By \eqref{chi}, $|V|\ge0.99\cdot40\sigma^2/9.56\ge4\sigma^2$. Moreover $\coth p\tan q\le1.32\,t_1$, so $0\le\chi\le0.14$. Hence
+\[P\ge4\sigma^2\sin(0.045)-1.01\sigma^2\sin(0.055)\ge0.12\,\sigma^2 .\]
+\emph{Segment 3.} Here $\varphi=\frac54\beta_0$ and $\varphi+\beta=\frac14\beta_0$, so $K=\sin(\frac94\beta_0+\epsilon')>0$. The first term of $P$ in \eqref{KP} is at least $0.0199\sigma^2$. The second one is not negative as long as $0.03\le\chi\le\pi$. We have $\chi\ge0.05$ for $q\le\pi/2$: if $p_1\le1$, then $l_1=\rho_1$, and $q/p=T/\rho$ is $t_1/2$ at $\rho=2\rho_1$ and moves towards $t_2>t_1/2$, so $\chi\ge2\arctan(t_1/2)\ge0.05$; if $p_1\ge1$, then $\chi\ge2q\ge2t_1\ge0.1$. If $q\ge\pi/2$, then
+\[p-p_1\ge\frac{\pi/2-t_1}{t_2}\ge12,\qquad |V|\le41\sigma^2\frac{\sinh^2p_1}{\sinh^2p}\le41e^{-24}\sigma^2 .\]
+So $P\ge0.019\,\sigma^2$ on segment 3.
+
+\emph{Segment 1.} The path is real, $\phi=0$, $K=\sin|\beta|\ge\sin\beta_0$, and $V\ge40\sigma^2$ since $V$ increases there by Lemma~\ref{Lmax}. So
+\[P=\sin|\beta|\,(V-\re\omega^2)-2\sigma\gamma\cos\beta\ge\half\sin\beta_0\,V .\]
+Further $|\beta'|\le2/l_b\le4(1/\rho_1+\kappa)$. If $p_1\le1$, then $|\beta'|\le8/\rho_1$, and by \eqref{left} $V\ge V(-\rho_1)\ge\nu_d(\nu_d+1)/(2\rho_1^2)\ge L/(8\rho_1^2)$, since $\sinh p_1\le1.18p_1$ and $k_+<1$. If $p_1\ge1$, then $|\beta'|\le8\kappa$ and $V\ge40\sigma^2$. As $L\to\infty$ and $\sigma/\kappa\to\infty$, $\beta'^2/(KP)\to0$ in both cases, and \eqref{cond} holds.
+
+\emph{Conclusion.} On segment 3 $|\psi_+|\le C|e^{-i\omega z}|$ (with $C$ depending on the index), and $\re(-i\omega y)=-(\sigma T-\gamma\rho)\to-\infty$ for $\rho\to\infty$ because $\gamma/\sigma\to0$. So $\E\to0$ at the beginning of the path, and $\E<0$ at $y_b$. There $\beta=-\pi/2$ and $\E=-\G$.
+\end{proof}
+
+\begin{lemma}\label{L5} After passing to a subsequence there is a real point $z_b>0$ with $V\ge2\sigma^2$ on $[0,z_b]$, and $\G(\psi_c)<0$ at $z_b$.
+\end{lemma}
+\begin{proof} \emph{(a) Let $\sigma\to\infty$.} Let $y=\rho_1$ be the point with $V=40\sigma^2$ to the right of $z=0$. The path is $y=\rho+iT(\rho)$, $\rho$ increasing from $\rho_1-1/\kappa_c$ to $\infty$: first $T=0$ up to $\rho_1$, with $\beta$ linear from $-\pi/2$ to $-\beta_0$; then $\beta=-\beta_0$, and $T$ has the slope $t_1$ on an interval of length $1/\kappa_c$ and then the slope $t_2$. The largest value of $X$ is $e^2\cdot\frac1{20}x_1\le x_1$. By \eqref{right}, $\chi=2\kappa_cT$ and $|V|=40\sigma^2e^{-2\kappa_c(\rho-\rho_1)}$ up to one percent. On the second segment $|V|\ge5\sigma^2$ and $0\le\chi\le2t_1$, and $P,K>0$ as on segment 2 before. On the third one $\chi\ge2t_1\ge0.1$, and when $\chi$ reaches $\pi$ we have $\kappa_c(\rho-\rho_1)\ge12$ and $|V|\le41e^{-24}\sigma^2$. So $P,K>0$ as on segment 3 before. On the first segment $|\beta'|\le C$ and $KP\ge20\sin^2(\beta_0)\sigma^2(1-o(1))\to\infty$. So \eqref{cond} holds. Now $\psi_c=O(|e^{i\omega z}|)\to0$ at the end of the path, so $\E>0$ at its beginning $z_b$, that is $\G<0$. On $[0,z_b]$ we have $V\ge40\sigma^2$.
+
+\emph{(b) Let $\sigma$ be bounded.} Then $w_c=\omega/\kappa_c$ is bounded and $\im w_c\to0$. In the variable $\zeta=B(r_c)X/(2\kappa_cr_c^2)$, for which $V=4\kappa_c^2\zeta(1+\tilde e_1)$, equation \eqref{master} becomes
+\begin{equation}\label{bess}
+(\zeta\psi_\zeta)_\zeta+\Bigl(\frac{w_c^2}{4\zeta}-1\Bigr)\psi=0
+\end{equation}
+up to terms that tend to $0$ and have analytic coefficients on every disc $|\zeta|<R$, since $X=O(\zeta/L)$. The point $\zeta=0$ is a regular singular point with exponents $\pm iw_c/2$. The coefficients of the power series of $\zeta^{iw_c/2}\psi_c$ converge, as the numbers $n(n-iw_c)$, $n\ge1$, stay away from $0$. So with a suitable constant factor $\psi_c\to I_{-iw_c}(2\sqrt\zeta)$ in the sense that the difference tends to $0$, with derivatives, uniformly on compact subsets of $(0,\infty)$. For $\tau\to\infty$ the function $I_\mu(\tau)$ and its derivative are $e^\tau(2\pi\tau)^{-1/2}(1+O(1/\tau))$, uniformly for $\mu$ in compact sets \cite[10.40]{DLMF}. So there is a fixed $\tau_0$ with $\re(\bar\psi_c\partial_\zeta\psi_c)>0$ at $\zeta=\tau_0^2/4$, and there $V=\kappa_c^2\tau_0^2(1+o(1))$, which is larger than $2|\omega|^2$ if $\tau_0$ is large. This point is $z_b$. As $\zeta$ decreases with $z$, $\G(\psi_c)<0$ there. By Lemma~\ref{Lmax} $V\ge\min(V(0),V(z_b))\ge2\sigma^2$ on $[0,z_b]$.
+\end{proof}
+Between $y_b$ and $z_b$ we have $V\ge2\sigma^2>\re\omega^2$, so $\G$ increases. Hence $\G(\psi_+)>0$ and $\G(\psi_c)<0$ at $z=0$. Regime II is impossible.
+
+\section{Regimes III and IV: low frequencies}\label{sec:low}
+Now $\ell$ is constant and $\sigma$ is bounded. Constants may depend on $\ell$.
+
+\subsection{Solutions on rays}\label{sec:rays}
+Let $\theta=\frac1{20}$. For real $z\le-Z_0$ we use the ray $z-te^{i\theta}$, and for real $z\ge Z_0$ the ray $z+te^{i\theta}$, $t\ge0$. If $Z_0$ is large, all of them lie in the regions of Section~\ref{sec:coord}, and there, uniformly in $d\in[0,d_0]$,
+\begin{equation}\label{Vb}
+|V(z')|\le\frac C{|z'|^2}\quad(\text{left}),\qquad |V(z')|\le Ce^{-c|z'|}\quad(\text{right}).
+\end{equation}
+By \eqref{lim}, $\gamma\cos\theta\le\half\sigma\sin\theta$, so
+\begin{equation}\label{osc}
+\bigl|e^{2i\omega te^{i\theta}}\bigr|=e^{-2t(\sigma\sin\theta-\gamma\cos\theta)}\le e^{-t\sigma\sin\theta}\le1 .
+\end{equation}
+On the left rays $e^{-i\omega z'}$ decays, so $\psi_+$ is, up to a factor, the only solution that decays there. We normalise it by $\psi_+=e^{-i\omega z}m_+$ with $m_+\to1$. Then
+\begin{equation}\label{volt}
+m_+(z)=1+\int_{-\infty}^z\frac{e^{2i\omega(z-z')}-1}{2i\omega}\,V(z')\,m_+(z')\,dz'
+\end{equation}
+along the ray. By \eqref{osc} the kernel is at most $|V|/|\omega|$, and the Volterra series converges, uniformly in the region swept by the rays. In the same way $\psi_c=e^{i\omega z}m_c$ on the right.
+
+\subsection{Regime III}
+Let $\sigma\to\sigma_*\in(0,\infty)$. The bounds \eqref{Vb} do not depend on the index, and $V$ converges on the rays to its value for the extremal hole with $r_\pm=r_0$. By dominated convergence in \eqref{volt} and its analogue, $\psi_+$ and $\psi_c$ converge, with first derivatives and uniformly on compact subsets of the real axis, to solutions $\psi_+^*,\psi_c^*$ of \eqref{master} for the extremal hole and the real frequency $\sigma_*$, with $\psi^*_+=e^{-i\sigma_*z}(1+o(1))$ for $z\to-\infty$ and $\psi_c^*=e^{i\sigma_*z}(1+o(1))$ for $z\to\infty$, also after differentiation. The flux $\im(\bar\psi\psi_z)$ of each is constant, $-\sigma_*$ for $\psi_+^*$ and $\sigma_*$ for $\psi_c^*$. If $\omega$ is a mode, $\psi_+$ is a multiple of $\psi_c$, and the factors converge to some $\varrho\ne0$ because both limits are nonzero solutions. So $\psi_+^*=\varrho\psi_c^*$ and $-\sigma_*=|\varrho|^2\sigma_*$, a contradiction.
+
+\subsection{Regime IV}\label{sec:IV}
+Let $\sigma\to0$, and let $\nu>0$ be the limit of $\nu_d$, that is $\nu(\nu+1)=(L+h\pm S)/h$ with $h=1-6r_0^2$. Here $z=0$ at $\rph$ or at $r_\ell$; we compare at $\rph$.
+
+\emph{Left.} Put $\tau=\sigma z$ and write \eqref{master} as $\psi_{\tau\tau}+((\omega/\sigma)^2-V/\sigma^2)\psi=0$. On the rays that start at $\tau<0$ we have $|V|/\sigma^2\le C/|\tau'|^2$ by \eqref{Vb}. At each fixed $\tau'$ we have $\kappa y=\kappa\tau'(1+o(1))/\sigma\to0$ by \eqref{zy} and $\sigma/\kappa\to\infty$, so \eqref{left} gives $V/\sigma^2\to\nu(\nu+1)/\tau'^2$. As $\omega/\sigma\to1$, \eqref{volt} shows that $\psi_+$ converges, with derivatives, uniformly on compact subsets of $\tau<0$, to the solution of
+\[v_{\tau\tau}+\Bigl(1-\frac{\nu(\nu+1)}{\tau^2}\Bigr)v=0,\qquad v=e^{-i\tau}(1+O(1/|\tau|)),\quad\tau\to-\infty .\]
+Its flux $\im(\bar vv_\tau)$ is $-1$. For $\tau\to0$ the equation has real solutions that behave like $|\tau|^{-\nu}$ and $|\tau|^{\nu+1}$. If $v$ were a multiple of the second one, its flux would be $0$. So $v=A_0|\tau|^{-\nu}(1+o(1))$ with $A_0\ne0$, and $\re(\bar vv_\tau)=\nu|A_0|^2|\tau|^{-2\nu-1}(1+o(1))$. We fix $\tau_0>0$ with $\re(\bar vv_\tau)>0$ at $-\tau_0$ and $\tau_0^2<L/(16h)$. Then $\G(\psi_+)>0$ at $z=-\tau_0/\sigma$. There $F=\sigma^2/(h\tau_0^2)\,(1+o(1))$ by the same computation. Since $F$ increases on $(r_+,\rph)$ and $V\ge\frac L4F$ by Lemma~\ref{Lpos}, we have $V\ge\frac L4\cdot\frac{16\sigma^2}L(1-o(1))\ge2\sigma^2$ from this point up to $\rph$. By \eqref{G}, $\G(\psi_+)>0$ at $\rph$.
+
+\emph{Right.} At $r_c$ the exponents $\pm i\omega/2\kappa_c$ of \eqref{master} tend to $0$. The solution $\psi_c$ converges, with first derivatives, uniformly on compact subsets of $[\rph,r_c)$ to the solution $\psi_s$ of
+\begin{equation}\label{stat}
+(f\psi_s')'=\frac B{r^2}\,\psi_s,\qquad \psi_s\text{ analytic at }r_c,\quad \psi_s(r_c)=1,
+\end{equation}
+for the extremal hole. From $f\psi_s'=-\int_r^{r_c}B\rho^{-2}\psi_s\,d\rho$ we see that $\psi_s\ge1$ and $\psi_s'<0$ on $(r_0,r_c)$. So $\G(\psi_c)<0$ at $\rph$, a contradiction as in regime II. Theorem~\ref{T1} is proved.\qed
+
+\begin{corollary}\label{C5} For $r_+$ in a compact subset of $(0,1/\sqrt6)$ there are $\eps_1>0$, $N$ and $\delta>0$ such that for $0<d<\delta$ every mode with $-\im\omega\le\eps_1$ satisfies $|\re\omega|\le N\max(-\im\omega,\kappa_-)$.
+\end{corollary}
+\begin{proof} Otherwise there is a sequence with $d\to0$, $\gamma\to0$ and $\sigma/\max(\gamma,\kappa_-)\to\infty$, and $\gamma>0$ by Lemma~\ref{L1}. This is \eqref{lim}, and nothing else was used.
+\end{proof}
+
+\section{Modes of the size of the surface gravity}\label{sec:kappa}
+We write
+\begin{equation}\label{w}
+\omega=\kappa w,\qquad\xi=\frac xd .
+\end{equation}
+With $g_1=g(r)/g(r_+)=1+O(d\xi)$ and $b_1=g(r)B(r)r_+^2/(g(r_+)B(r_+)r^2)=1+O(d\xi)$ equation \eqref{master} is
+\begin{equation}\label{xi}
+\bigl(\xi(\xi+1)g_1\psi_\xi\bigr)_\xi+\Bigl[\frac{w^2}{4\,\xi(\xi+1)g_1}-\nu_d(\nu_d+1)\frac{b_1}{g_1}\Bigr]\psi=0 ,
+\end{equation}
+and $V=4\kappa^2\nu_d(\nu_d+1)\,\xi(\xi+1)\,b_1$. For $\ell$ fixed and $d\to0$ it tends to the Legendre equation in the variable $1+2\xi$. Let
+\begin{equation}\label{ut}
+\pt=\frac{\xi^{-iw/2}(1+a_1\xi+a_2\xi^2+\dots)}{\Gamma(1-iw)}
+\end{equation}
+be the solution $\psi_+$ in another normalisation. The coefficient $a_j$ has at most simple poles at $iw=1,\dots,j$, so $\pt$ is an entire function of $w$. If $iw=n\in\{1,2,\dots\}$, then the solutions with the smoothness property at $r_+$ are the multiples of $\pt$, unless $\pt=0$, in which case all solutions have it. In all cases $\omega$ is a mode if and only if
+\begin{equation}\label{Wt}
+\tilde W=\pt_z\psi_c-\pt\,\psi_{c,z}
+\end{equation}
+vanishes, as long as $\gamma<\kappa_c$, and the multiplicity of the mode is the order of this zero.
+
+\begin{proposition}\label{P} Let $\Lambda=3$, $d\to0$ and $r_+\to r_0\in(0,1/\sqrt6)$.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] If $\omega=\kappa w$ are modes and $w$ is bounded, then $\ell$ is bounded.
+\item[(b)] Let $\ell$ and the field be fixed and let $\nu=\lambda_{\ell,\pm}-1$ be the limit of $\nu_d$. There is $A>0$ such that, locally uniformly for $w\in\C$,
+\begin{equation}\label{Wlim}
+d^{\,\nu_d}\,\tilde W\ \longrightarrow\ \frac h{r_0^2}\,(2\nu+1)\,A\,a(w),\qquad a(w)=\frac{4^\nu\,\Gamma(\nu+\half)}{\sqrt\pi\,\Gamma(\nu+1-iw)} .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof} By Lemma~\ref{L1} we may assume $\gamma>0$ in (a), and $\omega\to0$.
+
+(a) Suppose that $L\to\infty$, and let $w\to w_0$. With $\zeta=\nu_d(\nu_d+1)\xi$ equation \eqref{xi} tends to $(\zeta\psi_\zeta)_\zeta+(w^2/(4\zeta)-1)\psi=0$, with analytic coefficients that converge on every disc. So $\pt$, divided by $(\nu_d(\nu_d+1))^{iw/2}$, converges to $I_{-iw_0}(2\sqrt\zeta)$, which is not the zero function. (This holds uniformly for $w$ on small circles that avoid the numbers $-in$, and then inside them by the maximum principle, because both sides are entire in $w$.) As in the proof of Lemma~\ref{L5}(b), there is a fixed $\tau_0$ with $\G(\pt)>0$ at $\zeta=\tau_0^2/4$, and there $V=\kappa^2\tau_0^2(1+o(1))>2|\omega|^2$ if $\tau_0$ is large. Lemma~\ref{L5}(b), whose proof only uses that $\omega$ is bounded and $\gamma\to0$, gives a point $z_b>0$ with $\G(\psi_c)<0$ and $V>2|\omega|^2$. By Lemma~\ref{Lmax} $V>2|\omega|^2$ between the two points. So $\G(\pt)>0>\G(\psi_c)$ at $z=0$, a contradiction.
+
+(b) For $d\to0$, $\pt$ converges, with derivatives, uniformly on compact subsets of $\xi>0$ and locally uniformly in $w$, to the Legendre function
+\begin{equation}\label{Leg}
+P_\nu^{iw}(1+2\xi)=\Bigl(\frac{1+\xi}\xi\Bigr)^{iw/2}\frac{{}_2F_1(-\nu,\nu+1;1-iw;-\xi)}{\Gamma(1-iw)}
+\end{equation}
+\cite[14.3.6]{DLMF}; for small $\xi$ from the power series and then by continuous dependence. For $\xi\to\infty$ it is $a(w)\xi^\nu(1+o(1))$, with derivative, if $a(w)\ne0$ \cite[14.8.12]{DLMF}.
+
+Let $|w|\le R$. For $d\Xi\le x\le x_0$, with $\Xi\ge1$ large and $x_0$ small, we use $t=\log x$ and $Y=(\psi,x\psi_x)$. Since $f=g(r_+)x^2(1+O(d/x+x))$ and $\omega^2/f=O(d^2/x^2)$, equation \eqref{master}, that is $(f\psi_x)_x+(\omega^2/f-B/r^2)\psi=0$, becomes
+\[Y_t=(\mathsf M+\mathsf R)Y,\qquad\mathsf M=\begin{pmatrix}0&1\\\nu_d(\nu_d+1)&-1\end{pmatrix},\qquad|\mathsf R|\le C\Bigl(\frac dx+x\Bigr).\]
+The matrix $\mathsf M$ has the eigenvalues $\nu_d$, with eigenvector $(1,\nu_d)$, and $-\nu_d-1$. Moreover $\int|\mathsf R|dt\le C(1/\Xi+x_0)$. Let $\mathsf N(x)=(d/x)^{\nu_d}Y(x)$ for $\psi=\pt$. It satisfies $\mathsf N_t=(\mathsf M-\nu_d+\mathsf R)\mathsf N$, and $e^{(\mathsf M-\nu_d)t}$ is bounded for $t\ge0$ and fixes $(1,\nu_d)$. So by the lemma of Gronwall
+\begin{equation}\label{gron}
+|\mathsf N(x_0)-a(w)(1,\nu_d)|\le C\,|\mathsf N(d\Xi)-a(w)(1,\nu_d)|+C\Bigl(\frac1\Xi+x_0\Bigr)\,|\mathsf N(d\Xi)| .
+\end{equation}
+For $d\to0$ the vector $\mathsf N(d\Xi)$ converges to $\mathsf n(\Xi,w)=\Xi^{-\nu}(P,\xi P_\xi)$ at $\xi=\Xi$, where $P=P_\nu^{iw}(1+2\xi)$, uniformly for $|w|\le R$. For $\Xi\to\infty$ we have $\mathsf n(\Xi,w)\to a(w)(1,\nu)$ uniformly for $|w|\le R$: the convergence is pointwise where $a(w)\ne0$; by the same argument, applied to the limit equation, $\mathsf n(\Xi,w)$ is bounded for $\Xi\ge1$, $|w|\le R$; and a bounded sequence of analytic functions that converges at all points but a discrete set converges locally uniformly (Vitali). The left side of \eqref{gron} does not depend on $\Xi$. So we may let $\Xi\to\infty$ after $d\to0$ and find
+\[\limsup_{d\to0}\ \sup_{|w|\le R}|\mathsf N(x_0)-a(w)(1,\nu)|\le Cx_0 .\]
+On the other side, as in regime IV, $\psi_c\to\psi_s$ at $x=x_0$, with derivative and uniformly for $|w|\le R$, where $\psi_s$ is the static solution \eqref{stat}. For the extremal hole the same system with $d=0$ shows that $x^{\nu+1}(\psi_s,x\psi_s')\to A(1,-\nu-1)$ for $x\to0$. If $A$ were $0$, then $\psi_s=O(x^\nu)\to0$, but $\psi_s\ge1$. So $A>0$. We insert this in $\tilde W=f(\pt_x\psi_c-\pt\psi_{c,x})$ at $x=x_0$, where $d^{\nu_d}(\pt,x\pt_x)=x_0^{\nu_d}\mathsf N(x_0)$ and $f=(h/r_0^2)x_0^2(1+O(x_0)+o_d(1))$, and obtain
+\[d^{\nu_d}\tilde W=\frac h{r_0^2}\,a(w)\bigl[\nu A+(\nu+1)A\bigr]+o_{x_0}(1)+o_d(1),\]
+where $o_{x_0}(1)\to0$ for $x_0\to0$ uniformly in $d$, and $o_d(1)\to0$ for $d\to0$ and fixed $x_0$. The left side does not depend on $x_0$. We let $d\to0$ and then $x_0\to0$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{T2}.} We scale to $\Lambda=3$. Let $M$ be fixed and $|Q|\to Q_{\rm ext}$. Then $d\to0$, $r_\pm\to r_0\in(0,1/\sqrt6)$ and $\kappa_-/\kappa\to1$. By Theorem~\ref{T1} all modes with $\gamma<C_0\kappa_-$ satisfy $|w|\le R$ with a constant $R$, and by Proposition~\ref{P}(a) only finitely many $\ell$ contribute. For each of them and each field the entire function $a(w)$ has simple zeros at $w=-i(\nu+1+n)=-i(\lambda_{\ell,\pm}+n)$, $n=0,1,2,\dots$, and no others. By the theorem of Hurwitz, for small $d$ there is exactly one zero of $\tilde W$ near each of these numbers with modulus at most $R$, it is simple, and there are no others. By the symmetry in Lemma~\ref{L1} it is purely imaginary. By Lemma~\ref{Liso} the same holds for the polar equations. The last statement of the theorem is Lemma~\ref{L1}.\qed
+
+\emph{End of the proof of Corollary~\ref{C1}.} By Theorem~\ref{T2} with $C_0>\lambda_*$ the smallest rate satisfies $\alpha/\kappa_-\to\lambda_*$.\qed
+
+The number $Q_1$ can be chosen locally uniformly. Theorem~\ref{T1} and Proposition~\ref{P} allow a variable $r_+$, so the argument also works for sequences of black holes with $\Lambda M^2$ in a compact subset of $(0,2/9)$. If $\lambda_*>k$ on this subset, then $\alpha>k\kappa_-$ for all $|Q|<Q_{\rm ext}$ with $Q_{\rm ext}-|Q|$ below a bound that does not depend on $M$. So this inequality holds on an open set of black holes.
+
+\section{The first correction}\label{sec:first}
+In this section $\ell$, the field and $n$ are fixed, and $\rb=\half(r_++r_-)$, $y=r-\rb$. We use $(\rb,d)$ as parameters. We have $(r-r_+)(r-r_-)=y^2-d^2/4$ and, from \eqref{f},
+\begin{equation}\label{sym}
+r_c=-\rb+\Bigl(1-2\rb^2-\frac{d^2}4\Bigr)^{1/2},
+\end{equation}
+so $r_c$, $s_0$, $M$, $Q^2$, $q_\pm$ and the coefficients of
+\begin{equation}\label{yeq}
+(f\psi_y)_y+\Bigl(\frac{\omega^2}f-\frac B{r^2}\Bigr)\psi=0
+\end{equation}
+for fixed $y\ne\pm d/2$ are analytic functions of $\rb$, $d^2$ and $\omega^2$. \emph{They do not contain odd powers of $d$.} Let $\bar\nu=\bar\nu(\rb)>0$ be defined by $\bar\nu(\bar\nu+1)=(L+\bar h\pm\sqrt{\bar h^2+2L(1+\bar h)})/\bar h$ with $\bar h=1-6\rb^2$, so $\bar\nu+1=\bar\lambda$. We allow $\rb$ to be complex, in a small neighbourhood of a compact subset of $(0,1/\sqrt6)$; $d>0$ remains real. Proposition~\ref{P}(b) and its proof remain true there, locally uniformly in $\rb$: they use only that $\re\bar\nu>0$ and $A\ne0$, and $A$ is a continuous function of $\rb$. So for small $d$ there is exactly one zero $\omega=-i\gamma$ of $\tilde W$ near $-i\kappa_-(\bar\lambda+n)$. It is simple and therefore an analytic function of $\rb$.
+
+\emph{The monodromy round both horizons.} Fix a small $y_0>0$. Let $T$ be the matrix of the continuation of the vectors $Y=(\psi,y\psi_y)$ once round the circle $|y|=y_0$, which contains the singular points $y=\pm d/2$ and no other. It is an analytic function of $\rb,d^2,\omega^2$, and $\det T=1$, because $f$ times the Wronskian of two solutions is constant and $f$ has no monodromy. For $d=0$, $\omega=0$ the point $y=0$ is a regular singular point with the exponents $\bar\nu$ and $-\bar\nu-1$. So the eigenvalues of $T$ are $e^{\pm2\pi i\hat\nu}$ with $\cos2\pi\hat\nu=\cos2\pi\bar\nu+O(d^2)$ for $\omega=O(d)$, and as long as $2\bar\nu$ stays away from the integers
+\begin{equation}\label{nuhat}
+\hat\nu=\bar\nu+O(d^2).
+\end{equation}
+\emph{The eigenfunctions.} On the circle $|y|=\rho$ with $C_1d\le\rho\le y_0$ the vectors $Y$ satisfy $yY_y=(\mathsf M+\mathsf R)Y$ with $\mathsf M$ as before, $\bar\nu$ in place of $\nu_d$, and $|\mathsf R|\le C(d^2/\rho^2+\rho)$. So the monodromy with base point $y=\rho$ differs from $\exp(2\pi i\mathsf M)$ by $O(d^2/\rho^2+\rho)$. If $C_1$ is large and $y_0$ is small, its eigenvectors for the eigenvalues $e^{-2\pi i\hat\nu}$, $e^{2\pi i\hat\nu}$ are $(1,-\bar\nu-1)$ and $(1,\bar\nu)$ up to errors $O(d^2/\rho^2+\rho)$. Let $\psi^-$, $\psi^+$ be the corresponding solutions, with the value $1$ at $y=y_0$. The second components of the eigenvectors are the logarithmic derivatives, and integration gives
+\begin{equation}\label{size}
+c\,\rho^{-\re\bar\nu-1}\le|\psi^-(\rho)|\le C\rho^{-\re\bar\nu-1},\qquad c\,\rho^{\re\bar\nu}\le|\psi^+(\rho)|\le C\rho^{\re\bar\nu}\qquad(C_1d\le\rho\le y_0).
+\end{equation}
+\emph{The mode.} Let $\omega=-i\gamma$ be the mode and $\psi$ its solution. It is a multiple of $\psi_c$, and at $y=y_0$ we can write $\psi_c=A'\psi^-+D'\psi^+$ with bounded $A',D'$, and $|A'|\ge c$, because $\psi_c\to\psi_s$ for $d\to0$ and $\psi_s$ is not a multiple of $\psi^+$ for $d=0$, which tends to $0$ at the horizon. We normalise $\psi$ such that the first term is $1$ at $y=C_1d$. By \eqref{size} the second term is then $O(\delta_d)$ there, with
+\[\delta_d=d^{\,2\re\bar\nu+1} .\]
+So at $y=C_1d$ the continuation of $\psi$ round both horizons is $e^{-2\pi i\hat\nu}\psi+O(\delta_d)$.
+
+On the other hand, we first go round $r_+$ and then round $r_-$. Near $r_+$ the function $\psi$ is $(r-r_+)^{-\gamma/2\kappa_+}$ times an analytic function. So the first loop gives the factor $e_+=e^{-i\pi\gamma/\kappa_+}$. Near $r_-$ there are the solutions
+\begin{equation}\label{rs}
+\varphi_r=\Bigl(\frac{r-r_-}d\Bigr)^{-\gamma/2\kappa_-}(1+\dots),\qquad\varphi_s=\Bigl(\frac{r-r_-}d\Bigr)^{\gamma/2\kappa_-}(1+\dots)
+\end{equation}
+with the factors $e_-=e^{-i\pi\gamma/\kappa_-}$ and $1/e_-$. If $\bar\nu$ stays away from the integers, $\gamma/\kappa_-\to\bar\lambda+n$ does so too, and $\varphi_r,\varphi_s$ converge for $d\to0$, as functions of $\xi$, to two independent solutions of the limit equation. We write $\psi=A_r\varphi_r+A_s\varphi_s$ with bounded coefficients that are not both small. Comparing the two computations we get
+\begin{equation}\label{two}
+\bigl(e_+e_--e^{-2\pi i\hat\nu}\bigr)A_r=O(\delta_d),\qquad\bigl(e_+/e_--e^{-2\pi i\hat\nu}\bigr)A_s=O(\delta_d).
+\end{equation}
+As $\gamma/\kappa_+-\gamma/\kappa_-=O(d)$, we have $e_+/e_-\to1$, while $e^{-2\pi i\bar\nu}\ne1$. So $A_s=O(\delta_d)$, $|A_r|\ge c$, and $e_+e_-=e^{-2\pi i\hat\nu}+O(\delta_d)$. This means $\gamma/\kappa_++\gamma/\kappa_-=2\hat\nu+2n'+O(\delta_d)$ with an integer $n'$. The left side tends to $2(\bar\nu+1+n)$, so $n'=n+1$. Since $2\re\bar\nu+1>2$, \eqref{nuhat} gives
+\begin{equation}\label{E}
+E_d(\rb):=\frac\gamma2\Bigl(\frac1{\kappa_+}+\frac1{\kappa_-}\Bigr)-(\bar\lambda+n)=O(d^2),
+\end{equation}
+uniformly for $\rb$ in compact sets on which $2\bar\nu$ is not an integer.
+
+\emph{The exceptional values.} Let $\rb_*$ be a real point at which $2\bar\nu$ is an integer. The function $\bar\nu(\rb)$ is analytic and not constant, so there is a small circle about $\rb_*$ on which $2\bar\nu$ is not an integer. There $E_d=O(d^2)$ by \eqref{E}. For small $d$ the function $E_d$ is analytic inside the circle, and the maximum principle gives $E_d=O(d^2)$ in the whole disc. So \eqref{E} holds uniformly for $\rb$ in compact subsets of $(0,1/\sqrt6)$. This is \eqref{first}.
+
+\emph{Fixed $\Lambda$ and $M$.} By \eqref{sym} $M$ is a smooth function of $\rb$ and $d^2$, equal to $\rb-2\rb^3$ for $d=0$. As $1-6r_0^2>0$, fixed $M$ means $\rb=r_0+O(d^2)$, so $\bar\lambda=\lambda_*+O(d^2)$ for the field $\Phi_-$ with $\ell=2$ and $n=0$. Moreover
+\[\frac{\kappa_-}{\kappa_+}=\frac{g(r_-)}{g(r_+)}=1-d\,\frac{g'}g(r_0)+O(d^2),\qquad\frac{g'}g(r_0)=-\frac1{r_c-r_0}+\frac1{3r_0+r_c}-\frac2{r_0}<0 .\]
+So $2\kappa_+/(\kappa_++\kappa_-)=1+\frac d2\frac{g'}g(r_0)+O(d^2)$. With \eqref{first} this is \eqref{firstQ}, and by Theorem~\ref{T2} no other mode is slower. Theorem~\ref{T3} is proved.\qed
+
+The proof also gives information on the solution inside the black hole.
+\begin{proposition}\label{Psing} In the situation of Theorem~\ref{T3} let $\bar\lambda$ stay away from the integers. Continued to the Cauchy horizon, the mode is $A_r\varphi_r+A_s\varphi_s$ with \eqref{rs} and $A_s/A_r=O(d^{\,2\bar\lambda-1})$.
+\end{proposition}
+\begin{proof} If $2\bar\lambda$ is not near an integer, this was shown after \eqref{two}. Near a point where $2\bar\lambda$ is an odd integer $\varphi_r$ and $\varphi_s$ are still independent, uniformly in $d$, and $|A_r|\ge c$ by continuity of the limit $d\to0$. So $d^{-2\bar\nu-1}A_s/A_r$ is an analytic function of $\rb$, and the maximum principle applies as before.
+\end{proof}
+Here $e^{-i\omega t}\varphi_r$ is smooth across the part of the Cauchy horizon that is reached by late waves, and $e^{-i\omega t}\varphi_s$ is $e^{-\gamma u}(r-r_-)^{\gamma/\kappa_-}$ times a smooth function, by \eqref{zminus} below. So the singular part of the slowest mode is very small in the scaled variable $(r-r_-)/d$, of relative size $d^{2\lambda_*-1}$ with $2\lambda_*-1>3$. Dias, Reall and Santos \cite[Section 3]{DRS} assume that it is not zero, and conclude that the $C^r$ form of the conjecture is respected if $\beta<r$. That part of their picture is not proved here.
+
+\section{The Cauchy horizon: finitely many angular momenta}\label{sec:CH}
+We prove Theorem~\ref{T4}. We may assume $k\ge2$. In this section $\ell$, the field and the parity are fixed, $V=f\,\mathsf v$ with a function $\mathsf v$ of $r$ that is smooth near $[r_-,r_c]$, and constants may depend on $\ell$ and on the black hole. Besides the four families of the introduction we shall need the case $\mathsf v=f'/r$, in which $\psi/r$ is a spherically symmetric solution of the scalar wave equation $\Box_g\varphi=0$.
+
+\subsection{Expansion in modes}
+Let $t_*=t+b(r)$ be a time function whose level sets are spacelike and cross the future event horizon and the future cosmological horizon, and let $J=[r_+-\eps,r_c+\eps]$ with a small $\eps>0$. In the coordinates $(t_*,r)$ the equation $\psi_{tt}-\psi_{zz}+V\psi=0$ is $\Box_2\psi=\mathsf v\,\psi$, where $\Box_2$ is the wave operator of $-f\,dt^2+f^{-1}dr^2$. It has smooth coefficients near $J$. All characteristics leave $J$ through its end points, so the initial value problem on $\{t_*\ge0\}\times J$ is well posed without boundary conditions. Let $S(t)$, $t\ge0$, be its solution operators on $\mathcal H_k=H^k(J)\times H^{k-1}(J)\ni(\psi,\partial_{t_*}\psi)$, $k\ge2$, and $\kappa_*=\min(\kappa_+,\kappa_c)$.
+
+\begin{lemma}\label{Lsemi} For every $\mu>-(k-\half)\kappa_*$ the generator of $S(t)$ has only finitely many points of the spectrum in $\{\re\ge\mu\}$. They are eigenvalues of finite algebraic multiplicity, and they are the numbers $-i\omega$, where $\omega$ is a mode, with smooth eigenfunctions. If there is no mode with $-\im\omega\le\alpha'$, then for every solution with smooth data and all $j,m$
+\begin{equation}\label{dec}
+\sup_{r\in J}\ |\partial_{t_*}^m\partial_r^j\psi(t_*,r)|\le C_{j,m}\,e^{-\alpha't_*} .
+\end{equation}
+\end{lemma}
+\begin{proof} Let first $\mathsf v=0$, with solution operators $S_0(t)$. Put $X(r)=e^{\kappa_+(t_*-u)}$ and $Y(r)=e^{\kappa_c(t_*-v)}$ for $r_+<r<r_c$, with $u=t-z$, $v=t+z$. Near $r_+$ we have $t_*=t+z$ plus a smooth function, so $X$ is $e^{2\kappa_+z}$ times a smooth positive function. Hence $X$ extends to a smooth function on $J$ with a simple zero at $r_+$. It is strictly increasing, because $u$ is a null coordinate and the level sets of $t_*$ are spacelike. In the same way $Y$ is smooth and strictly decreasing on $J$ with a simple zero at $r_c$. The solutions of $\Box_2\psi=0$ are
+\[\psi=\mathsf a\bigl(e^{-\kappa_+t_*}X\bigr)+\mathsf b\bigl(e^{-\kappa_ct_*}Y\bigr).\]
+From $\psi_r=X'\mathsf a'+Y'\mathsf b'$, $\partial_{t_*}\psi=-\kappa_+X\mathsf a'-\kappa_cY\mathsf b'$ at $t_*=0$ and $-\kappa_cX'Y+\kappa_+XY'\ne0$ on $J$ (for small $\eps$) it follows that $\mathcal H_k$ is isomorphic to the space of pairs $(\mathsf a,\mathsf b)\in H^k(X(J))\times H^k(Y(J))$ modulo $(1,-1)$. In these variables $S_0(t)$ is the composition with the contractions $X\mapsto e^{-\kappa_+t}X$ and $Y\mapsto e^{-\kappa_ct}Y$. Let $\mathsf a_1$ be the Taylor polynomial of $\mathsf a$ of degree $k-1$ at $0$. The derivatives of $\mathsf a-\mathsf a_1$ of order $0,\dots,k-1$ vanish at $0$, and scaling gives $\|(\mathsf a-\mathsf a_1)(e^{-\kappa_+t}\,\cdot)\|_{H^k}\le Ce^{-(k-1/2)\kappa_+t}\|\mathsf a\|_{H^k}$. So $S_0(t)$ is the sum of an operator of finite rank and an operator of norm $O(e^{-(k-1/2)\kappa_*t})$.
+
+In general $S(t)-S_0(t)=\int_0^tS_0(t-s)\mathcal V S(s)\,ds$ with $\mathcal V(\psi,\chi)=(0,\mathsf c\psi)$ and a smooth function $\mathsf c$. Since $H^k(J)\to H^{k-1}(J)$ is compact, $\mathcal V$ and $S(t)-S_0(t)$ are compact operators on $\mathcal H_k$. So $S(t)$ has the same essential spectral radius as $S_0(t)$, at most $e^{-(k-1/2)\kappa_*t}$. The statement on the spectrum and the fact that, without spectrum in $\{\re\ge\mu\}$, $\|S(t)\|=O(e^{\mu t})$ follow from the theory of the essential growth bound \cite[Section IV.2]{EN}.
+
+Let $-i\omega$ be an eigenvalue with $\re(-i\omega)=-\gamma>-(k-\half)\kappa_*$ and eigenfunction $\Psi\in H^k(J)$. Then $e^{-i\omega b}\Psi$ solves \eqref{master} on $(r_+,r_c)$, and at $r_+$ the function $\Psi$ satisfies an ordinary differential equation with a regular singular point and exponents $0$ and $i\omega/\kappa_+$, where $\re(i\omega/\kappa_+)=\gamma/\kappa_+<k-\half$. A function $|r-r_+|^{s}$ with $\re s<k-\half$, $s\ne0,1,2,\dots$, on one or both sides of $r_+$, and $(r-r_+)^s\log|r-r_+|$ or a jump of the $s$-th derivative for $s\in\{0,1,\dots,k-1\}$ are not in $H^k$. So $\Psi$ is smooth at $r_+$, and in the same way at $r_c$, and it does not vanish identically on $(r_+,r_c)$. So $\omega$ is a mode. The converse is clear. For the last statement choose $k$ with $(k-\half)\kappa_*>\alpha'$ and $k>j+1$, apply the first part to $\partial_{t_*}^m\psi$, which is again a solution, and use the Sobolev inequality on $J$.
+\end{proof}
+For a fixed angular momentum there is no trapping in \eqref{master}, and the width of the strip is unlimited. This is the reason why the argument is elementary; compare the approach to quasinormal modes in \cite{Wa}.
+
+\subsection{Inside the black hole}
+Let $r_-<r<r_+$. There $f<0$, and $z$, with $dz=dr/f$, increases from $-\infty$ at $r_+$ to $+\infty$ at $r_-$. We take $t$ such that $v=t+z$ is the continuation of $t+z$ across the event horizon. Then $u=t-z$ and $r$ are regular coordinates near the part of the Cauchy horizon in question, and
+\begin{equation}\label{zminus}
+z=-\frac1{2\kappa_-}\log(r-r_-)+\text{an analytic function of }r .
+\end{equation}
+We fix $r_1\in(r_-,r_+-\eps]$, $z_1=z(r_1)$ and $u_0$, and consider $\mathcal R=\{z\ge z_1,\ u\ge u_0\}$. The equation is $\psi_{zz}=\psi_{tt}+V\psi$ with $|V|\le Ce^{-2\kappa_-z}$ for $z\ge z_1$.
+
+\begin{lemma}\label{Lint} Let $\alpha'>0$, let $k\ge0$ be an integer with $k\kappa_-<\alpha'$, and let $\psi$ be a solution in $\mathcal R$ for which all derivatives of $\psi$ at $z=z_1$ are $O(e^{-\alpha't})$. Then $\psi$ extends to $r=r_-$ as a $C^k$ function of $(u,r)$, and all derivatives $\partial_u^m\partial_r^j\psi$ with $j\le k$ are $O(e^{-\alpha'u})$ in $\mathcal R$.
+\end{lemma}
+\begin{proof} Let $N(z)=\sup_{t\ge u_0+z}e^{\alpha'(t-z)}|\psi(t,z)|$. The formula of d'Alembert with initial data at $z=z_1$ is, with $s=z-z_1$,
+\[\psi(t,z)=\half\bigl[\psi(t+s,z_1)+\psi(t-s,z_1)\bigr]+\half\int_{t-s}^{t+s}\psi_z(t',z_1)\,dt'+\half\int_{z_1}^zV(z')\int_{t-(z-z')}^{t+(z-z')}\psi(t',z')\,dt'dz' .\]
+The initial data contribute $O(e^{-\alpha'(t-s)})=O(e^{-\alpha'u})$. In the last integral $t'-z'\ge t-z$, so the inner integral is at most $N(z')e^{-\alpha'u}/\alpha'$. Hence $N(z)\le C+\frac1{2\alpha'}\int_{z_1}^z|V|N\,dz'$, and $N$ is bounded by the lemma of Gronwall. The same holds for $\partial_t^m\psi$.
+
+Now we use the coordinates $(u,r)$. At fixed $u$ we have $dv=2dz=2dr/f$, so $\partial_v=\half f\partial_r$, and the derivative along $v=\mathrm{const}$ is $D=\partial_u-\half f\partial_r$. The equation $4\psi_{uv}=-V\psi$ is $2D(f\psi_r)=-f\mathsf v\psi$. As $Df=-\half ff'$, this becomes
+\begin{equation}\label{transp}
+D\psi_r=\half f'\psi_r-\half\mathsf v\,\psi ,\qquad\text{or}\qquad(f\psi_r)_r=2\partial_u\psi_r+\mathsf v\,\psi .
+\end{equation}
+Since $\partial_rD=D\partial_r-\half f'\partial_r$, induction gives for $\psi_j=\partial_r^j\psi$
+\begin{equation}\label{trj}
+D\psi_j=\tfrac j2f'\psi_j+R_j ,
+\end{equation}
+where $R_j$ is a combination of $\psi_0,\dots,\psi_{j-1}$ with smooth coefficients. On the line $v=\mathrm{const}$ we integrate from $z=z_1$, that is $u=u_1:=v-2z_1$, down to $u$. Since $f'=-2\kappa_-+O(e^{-2\kappa_-z})$, the propagator is at most $Ce^{j\kappa_-(u'-u)}$ from $u'$ to $u\le u'$. So
+\[|\psi_j(u,v)|\le Ce^{j\kappa_-(u_1-u)}e^{-\alpha'u_1}+C\int_u^{u_1}e^{j\kappa_-(u'-u)}|R_j(u',v)|\,du' .\]
+If $j\le k$ and $\psi_i=O(e^{-\alpha'u})$ for $i<j$, then $\psi_j=O(e^{-\alpha'u})$, because $\alpha'>j\kappa_-$. It remains to show that $\psi_j$ has a limit for $v\to\infty$ and fixed $u$. For $j=0$ we integrate $4\partial_u\psi_v=-V\psi$ along the same lines. With $|V|\le Ce^{-\kappa_-(v-u)}$ and the bound for $\psi$ we get $\psi_v=O\bigl((1+|v|)e^{-\min(\alpha',\kappa_-)v}\bigr)$, uniformly for $u$ in compact sets, and this is integrable in $v$. For $1\le j\le k$ the first term above tends to $0$ for $v\to\infty$, and the integrand converges by induction and is dominated by $Ce^{(j\kappa_--\alpha')u'-j\kappa_-u}$. So $\psi_j$ has a limit at $r=r_-$, uniformly for $u$ in compact sets. The same holds for $\partial_u^m\psi_j$, because $\partial_u$ at fixed $r$ is $\partial_t$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{T4}(a).} By Corollary~\ref{C1} there is $Q_1$ such that $\alpha>k\kappa_-$ for $Q_1<|Q|<Q_{\rm ext}$. Let $k\kappa_-<\alpha'<\alpha$. Let $u_0$ be larger than the value of $u$ at which the domain of dependence of the initial surface ends. On the part $u\ge u_0$ of this surface inside the black hole $r$ is bounded away from $r_-$. So we can choose $r_1$ so close to $r_-$ that $\mathcal R$ lies in the domain of dependence, to the future of the surface. For large $t_*$ the level sets of $t_*$ over $J$ lie in the domain of dependence too, and by \eqref{dec} all derivatives of $\psi$ at $r=r_+-\eps$ are $O(e^{-\alpha't})$ for $t\to\infty$. By the formula of d'Alembert, used as in the proof of Lemma~\ref{Lint} on the bounded interval of $z$ between the two radii, the same is true at $r=r_1$; for bounded $t$ the solution is smooth there. The solution in $\mathcal R$ depends only on the data at $z=z_1$ with $t\ge u_0+z_1$. So Lemma~\ref{Lint} applies, for every such $u_0$.\qed
+
+\subsection{Axial perturbations of the metric}\label{sec:axial}
+\emph{Proof of Theorem~\ref{T4}(b).} Let $\mathbb V_i$ be a vector harmonic with $\ell\ge2$, $k_V^2=L-1$ and $\mathbb V_{ij}=-\frac1{2k_V}(D_i\mathbb V_j+D_j\mathbb V_i)$. In the notation of \cite[Section 4]{KI} the perturbation is
+\[\delta g_{ai}=rf_a\mathbb V_i,\qquad\delta g_{ij}=2r^2H_T\mathbb V_{ij},\qquad\delta A_i=\mathcal A\,\mathbb V_i ,\]
+with $a\in\{u,r\}$. There is one gauge function $T_g(u,r)$. It changes $f_a$ by $-r\partial_a(T_g/r)$ and $H_T$ by $k_VT_g/r$, and leaves $\mathcal A$ unchanged. The combination $F_a=f_a+(r/k_V)\partial_aH_T$ is invariant, and by the field equations $rF_a=\epsilon_a{}^b\partial_b\Omega$ with a function $\Omega$, for which $\Omega/r$ and $\mathcal A$ are linear combinations with constant coefficients of the two master fields \cite[(4.29a), (4.34)]{KI}. In the coordinates $(u,r)$ the metric of the orbit space is $-f\,du^2-2\,du\,dr$, and with a suitable orientation
+\[rF_r=\partial_r\Omega,\qquad rF_u=f\partial_r\Omega-\partial_u\Omega .\]
+We choose $T_g$ with $f_r=0$, which is an integration in $r$, and then a function of $u$ such that
+\begin{equation}\label{HT}
+H_T=\frac{k_V}{r^2}\,\Omega+2k_V\int_{r_1}^r\frac{\Omega}{\rho^3}\,d\rho,\qquad f_u=\frac fr\,\partial_r\Omega-\frac2r\,\partial_u\Omega-2r\int_{r_1}^r\frac{\partial_u\Omega}{\rho^3}\,d\rho .
+\end{equation}
+Indeed $f_r=0$ means $\partial_rH_T=k_Vr^{-2}\partial_r\Omega$, and $f_u=F_u-(r/k_V)\partial_uH_T$. By part (a), $\Omega$, $\mathcal A$ and their derivatives with respect to $u$ are $C^k$ functions of $(u,r)$ up to $r=r_-$. By the second form of \eqref{transp} $f\partial_r\Omega$ is also $C^k$: its derivative with respect to $r$ is a $C^{k-1}$ function. So all components in \eqref{HT} are $C^k$. No derivative is lost, because the only derivative of $\Omega$ across the horizon occurs with the factor $f$. These formulas are used for $r_-<r\le r_1$, $u\ge u_0$, with $r_1$ and $u_0$ as in the proof of (a). To have one transformation for all $u$ in question, one replaces the lower limit $r_1$ of the integrals by a smooth function of $u$; this adds to $f_u$ the product of $r$ and a smooth function of $u$. With a cut-off function the transformation is extended to the whole region $r>r_-$.
+
+For $\ell=1$ the form $\mathbb V_i$ is dual to a Killing field, $H_T$ is absent, and with $f_r=0$ the field equations \cite[(4.32), (4.33)]{KI} are
+\[\partial_r\Bigl(\frac{f_u}r\Bigr)=\frac{c_1\mathcal A+c_2}{r^4},\qquad(\Box_2-\mathsf v)\mathcal A=\frac{c_3}{r^4},\qquad\mathsf v=\frac2{r^2}+\frac{4Q^2}{r^4},\]
+with constants $c_1$, $c_2$ and $c_3=c_3(c_2)$. The second equation has a solution that is a multiple of $1/r$, see Section~\ref{sec:eq}. It describes the rotation. So $\mathcal A$ is this solution plus a master field $\Phi_+$, and $f_u$ is $C^k$.\qed
+
+\section{The metric, all angular momenta}\label{sec:all}
+We prove Theorem~\ref{TM}. The ingredients from the literature are: the analysis of the linearised equations in the exterior by Hintz \cite{Hi18}, with the theorems of Hintz and Vasy \cite{HV16,HV18} and Dyatlov \cite{Dy} on which it rests (Lemma~\ref{Lwidth}), and the reduction of the linearised equations to master fields in \cite[Section 5]{Hi18} and \cite{KI} (Lemma~\ref{Lgauge}). The rest is done here.
+
+\subsection{Expansion in modes}
+Let $\mathcal L$ be the Einstein--Maxwell operator linearised at $(g,A)$, acting on pairs $U=(h,a)$ of a symmetric $2$-tensor and a $1$-form. A \emph{pure gauge} solution is $(\mathcal L_{\mathcal V}g,\mathcal L_{\mathcal V}A+d\chi)$. In the linearised wave map gauge for $h$ and Lorenz gauge for $a$ the equations become a system $\mathcal L_0U=0$ whose principal part is the scalar wave operator \cite[Section 2]{Hi18}. We use it without damping terms. If the data satisfy the linearised constraints, then after addition of a pure gauge solution $U$ satisfies $\mathcal L_0U=0$ and the two linear gauge conditions, on the whole domain of dependence. Let $J=[r_+-\eps,r_c+\eps]$ and $t_*$ be as in Section~\ref{sec:CH}, and let
+\begin{equation}\label{gam0}
+\gamma_0=\half\rph^2\bigl(-\half F(\rph)F''(\rph)\bigr)^{1/2} ,
+\end{equation}
+half the rate at which null geodesics leave the photon sphere, measured in $t$. A \emph{generalised mode} is a tensor $e^{-i\omega t_*}\sum_{m}t_*^mU^{(m)}$, finite sum, with $U^{(m)}$ smooth and independent of $t_*$.
+\begin{lemma}\label{Lwidth} Let $0<\alpha_1<\gamma_0$. The system $\mathcal L_0U=0$ has only finitely many resonances with $\im\omega\ge-\alpha_1$. If none of them has $\im\omega=-\alpha_1$, then for every solution with smooth data
+\begin{equation}\label{exp}
+U=\sum_jU_j+\tilde U\qquad\text{on }\{t_*\ge0,\ r\in J\},
+\end{equation}
+where the $U_j$ are finitely many generalised modes with frequencies $\omega_j$, $\im\omega_j>-\alpha_1$, that solve $\mathcal L_0U_j=0$, and all derivatives of $\tilde U$ are $O(e^{-\alpha_1t_*})$.
+\end{lemma}
+\begin{proof} This is \cite[Theorem 4.1 and (4.7)]{Hi18}, where the existence of \emph{some} $\alpha_1>0$ is stated. We have not found a paper that says in one sentence that every $\alpha_1<\gamma_0$ is allowed; D'Ambrosio \cite[Lemma 5.2]{DA} proves it, by the same argument as here, for a strip of at most half this width. It follows from what is printed, if the theorem is applied to the conjugated operator $\mathcal L_{\alpha_1}=e^{\alpha_1t_*}\mathcal L_0e^{-\alpha_1t_*}$. This is again a stationary operator on the same bundle and has the same principal symbol. If $\widehat{\mathcal L}(\omega)=e^{i\omega t_*}\mathcal L_0e^{-i\omega t_*}$, acting on functions of $r$ and the angles, then the family that belongs to $\mathcal L_{\alpha_1}$ is $\widehat{\mathcal L}(\omega-i\alpha_1)$. We check the assumptions. (i) All black holes considered here are non-degenerate in the sense of \cite[Definition 3.1]{Hi18}, by Proposition 3.2 there, and the trapping at the photon sphere is normally hyperbolic with one expansion rate $\nu_{\min}$ (Lemma 3.7 there). (ii) At the trapped set the skew-adjoint part of the subprincipal symbol, divided by $|\omega|$, has to be smaller than $\nu_{\min}/2$: \cite[(4.4) and the remark after it]{Hi18}, \cite[Theorem 5.4 and Remark 5.1]{HV18}. For operators on vector bundles this rests on \cite[Section 4.4]{HV16} and \cite{Dy}. (iii) For $\mathcal L_0$ this part can be made smaller than any given positive number by the choice of a (pseudodifferential) inner product on the fibres, because by \cite[Lemma 7.2]{Hi18}, which allows damping constants $\ge0$, the relevant matrix has only the eigenvalues $0$ and $\pm2iq'\sqrt2$ if these constants are zero. (iv) The conjugation adds the number $2\alpha_1/f(\rph)$, and $\nu_{\min}/2=2\gamma_0/f(\rph)$ \cite[(2.61), (2.62)]{HV}. So the condition for $\mathcal L_{\alpha_1}$ is $\alpha_1<\gamma_0$. (v) At the horizons the conjugation and the missing damping change only the number of derivatives that is needed \cite[(4.2), Lemma 7.3]{Hi18}, and here all data are smooth. So the resolvent of $\mathcal L_0$ satisfies the high energy estimates for $\im\omega\ge-\alpha_1$ and has finitely many poles there. If none lies on $\im\omega=-\alpha_1$, the shift of the contour gives \eqref{exp}, with a remainder in $e^{-\alpha_1t_*}H^s$ for every $s$.
+\end{proof}
+$\mathcal L$ and the gauge conditions are stationary. Terms with different frequencies above $-\alpha_1$ and a remainder $O(e^{-\alpha_1t_*})$ are linearly independent. So \emph{each} $U_j$ satisfies $\mathcal LU_j=0$ and the gauge conditions.
+
+\subsection{Which modes are pure gauge}
+\begin{lemma}\label{Lgauge} Let $U$ be a generalised mode with $\mathcal LU=0$ and frequency $\omega_j$, $\im\omega_j<0$. If $\omega_j$ is not a mode of one of the master equations \eqref{master}, then $U$ is pure gauge, and $\mathcal V,\chi$ can be chosen as generalised modes that are smooth on $r_-<r\le r_c+\eps$. If it is a mode and the corresponding zeros of $W$ are simple, then $U$ is the sum of such a pure gauge solution and of a mode $e^{-i\omega_jt_*}\,U^{(0)}$ without powers of $t_*$.
+\end{lemma}
+\begin{proof} We decompose $U$ into spherical harmonics; only finitely many occur, because the space of these generalised modes is finite-dimensional. For $\ell=0$ the theorem of Birkhoff applies \cite[Section 5.5]{Hi18}. Let now $\ell\ge1$. The master fields $\psi$ are obtained from $U$ by differential operators and by division by $\omega\ne0$, and are generalised modes of \eqref{master} that are smooth at both horizons \cite[(5.61), (5.62)]{Hi18}. If $\psi=\sum_{m\le m_0}t_*^m(\dots)$, the coefficient of $t_*^{m_0}$ gives a solution without powers of $t_*$, so $\psi=0$ if $\omega_j$ is not a mode, by induction. (If $\psi$ vanishes for $r>r_+$, then also for $r_-<r<r_+$, because a smooth solution that vanishes on one side of the regular singular point $r_+$ vanishes on the other side.) For axial perturbations and for polar ones with $\ell\ge2$, zero master fields imply that the gauge invariant quantities vanish and that $U$ is pure gauge with smooth generalised modes $\mathcal V,\chi$: \cite[Sections 5.2, 5.4]{Hi18}; the sign of $\im\omega$ is used there only to show that the master fields vanish. This proves the first statement except for polar perturbations with $\ell=1$, see below.
+
+If $\omega_j$ is a mode, the zero of $W$ is simple and $\psi$ contained $t_*$, then $t\,e^{-i\omega_jt}\psi_0+e^{-i\omega_jt}\psi_1$ would be a solution with $\psi_0\ne0$ a multiple of $\psi_+$ and of $\psi_c$. Then $\psi_1$ would differ from a multiple of $\partial_\omega\psi_+$ by a multiple of $\psi_+$, and in the same way at $r_c$, and this gives $W'(\omega_j)=0$, a contradiction. So $\partial_{t_*}U+i\omega_jU$ has zero master fields and is pure gauge. We solve $(\partial_{t_*}+i\omega_j)(\mathcal V',\chi')=(\mathcal V,\chi)$ with generalised modes, and subtract the gauge solution of $(\mathcal V',\chi')$ from $U$. What remains is annihilated by $\partial_{t_*}+i\omega_j$.
+
+\emph{Polar perturbations with $\ell=1$.} We use \cite[Section 5.3]{Hi18} and its notation: $k=\sqrt2$, the metric has the signature $(+,-,-,-)$ and $\mu=f$. After the gauge functions $T$ and $P$ there have been used to remove $X$ and $K$, the perturbation is described by $\tilde F$ (a symmetric $2$-tensor in $(t,r)$), $J$ and $N$, and there remains one gauge function $\mathsf L(t,r)$, which acts by \cite[(5.81)]{Hi18}. If the trace of $\tilde F$ vanishes, then the equations are those of $\ell\ge2$ with $k^2=2$, and one can define $X,Y,Z,\mathcal A$, $\Phi$ and the master fields $\Psi_\pm$ as there. With $\varphi=\mathsf L/r$ the change of the trace is a constant times $\Box_g\varphi$. So we need two facts. (That only $\Psi_+$ is physical for $\ell=1$ is known. See D'Ambrosio \cite[Section 4.5]{DA}, where the calculation in (2) is done in the same way, with references to \cite[Appendix D]{KI} and \cite[Section II.A.5]{DF}.)
+
+(1) \emph{The trace can be removed.} We have to solve $\Box_g\varphi=G$ for a given spherically symmetric generalised mode $G$. In \cite{Hi18} this is done for $\im\omega\ge0$, $\omega\ne0$, where the operator has no resonances. Here $-i\omega_j$ may be in the spectrum: near extremality the massless scalar field has modes near $-i(1+n)\kappa_-$ with $\ell=0$ \cite{Hi25,I}. By Lemma~\ref{Lsemi} for $\mathsf v=f'/r$ the operator $\mathsf P(\omega)=e^{i\omega t_*}\Box_ge^{-i\omega t_*}$ on spherically symmetric functions on $J$ has a meromorphic inverse. Write $G$ as the residue of $e^{-i\omega t_*}\mathsf q(\omega)$ at $\omega=\omega_j$ with $\mathsf q(\omega)=\sum_m\mathsf q_m(r)(\omega-\omega_j)^{-m-1}$. Then
+\[\varphi=\operatorname{Res}_{\omega=\omega_j}\,e^{-i\omega t_*}\,\mathsf P(\omega)^{-1}\mathsf q(\omega)\]
+is a smooth generalised mode on $J$, with higher powers of $t_*$ in general, and $\Box_g\varphi=G$. For $r_-<r<r_+$ this is a regular linear system of ordinary differential equations in $r$, by which we continue $\varphi$.
+
+(2) \emph{The remaining freedom is one of the two master fields.} Let $\Box_g\varphi=0$. We compute the image of the zero perturbation under the gauge function $\mathsf L=r\varphi$. From \cite[(5.37), (5.38), (5.81)]{Hi18}, with $'=\partial_r$ and $-\partial_t$ written as $i\sigma$,
+\[\frac Z{i\sigma}=\frac1k\bigl(2fr^2\varphi'+2fr\varphi-f'r^2\varphi\bigr),\qquad X+Y=4J=2k\varphi+\frac{4r}k\,f\varphi' .\]
+With $H=6M/r-4Q^2/r^2=2-(2f-rf')$ we obtain
+\[\Phi=\frac1H\Bigl(\frac{2Z}{i\sigma}-r(X+Y)\Bigr)=\frac{2r\varphi}{kH}\bigl(2f-rf'-2\bigr)=-\frac2k\,r\varphi .\]
+Further $\mathcal A=-(Q/k)\,\varphi$: this is the solution of \cite[(5.36)]{Hi18}, $\hat\Box\mathcal A-2r^{-2}\mathcal A-2Qr^{-2}J=0$, since $\hat\Box\varphi=-2r^{-1}f\varphi'$ for $\Box_g\varphi=0$ in the convention used there. For $k^2=2$ the master fields are $\Psi_+=\mathcal A-\frac Q{2r}\Phi$ and $\Psi_-=\bigl(1-\frac{2Q^2}{3Mr}\bigr)\Phi+\frac{4Q}{3M}\mathcal A$, so
+\begin{equation}\label{Psi1}
+\Psi_+=0,\qquad\Psi_-=-\frac2k\,r\varphi .
+\end{equation}
+The field $\Psi_-$ of an arbitrary trace-free solution satisfies \eqref{master} with $L=2$, $q=6M$ and the polar potential, that is with $\Upsilon=f/r$ and $\Upsilon^2+\Upsilon_z=ff'/r$. This says that $\Psi_-/r$ satisfies $\Box_g(\Psi_-/r)=0$. So we can choose the gauge function $\varphi=\frac k2\Psi_-/r$, a smooth generalised mode, and after this change $\Psi_-=0$, while $\Psi_+$ is unchanged. Now $\Psi_+$ is a generalised mode of \eqref{master} for the polar field $\Phi_+$ with $\ell=1$. If $\omega_j$ is not a mode of this equation, then $\Psi_+=0$ and therefore $\tilde F=J=N=0$, and $U$ is pure gauge. If it is a mode, we proceed as above.
+\end{proof}
+Without (2) the resonances of the scalar field with $\ell=0$, whose rates are close to $\kappa_-,2\kappa_-,\dots$, would seem to occur in the metric and to spoil the regularity. They are resonances of the gauge.
+
+\subsection{One mode at the Cauchy horizon}
+Let $p>0$ not be an integer, $\gamma=p\kappa_-$, $x=r-r_-$. We write $\mathsf O(q)$ for functions $e^{-\gamma u}x^q\cdot(\text{analytic function of }r\text{ near }r_-)$ times functions on the sphere. By \eqref{zminus}, $e^{-\gamma v}=e^{-\gamma u}e^{-2\gamma z}=\mathsf O(p)$. The potential of the background is taken in the gauge $A=-(Q/r-Q/r_-)\,du$, which is a gradient plus the usual one.
+\begin{lemma}\label{LG} Let $\tilde h,\tilde a$ be $e^{-\gamma v}$ times a symmetric $2$-tensor and a $1$-form that are analytic in the coordinates $(v,r)$ and the angles near $r=r_-$. There are a vector field $\mathcal V$ and a function $\chi$, smooth for $r>r_-$, such that $h=\tilde h+\mathcal L_{\mathcal V}g$ and $a=\tilde a+\mathcal L_{\mathcal V}A+d\chi$ satisfy
+\[h_{rr}=h_{ru}=h_{rB}=0,\qquad a_r=0\]
+in the coordinates $(u,r,\theta^B)$, and all other components of $h$ and $a$ are $\mathsf O(p)$.
+\end{lemma}
+\begin{proof} Since $dv=du+2f^{-1}dr$, we have $\tilde h_{rr}=\mathsf O(p-2)$, $\tilde h_{ur},\tilde h_{rB}=\mathsf O(p-1)$ and $\tilde a_r=\mathsf O(p-1)$, and the other components are $\mathsf O(p)$. The Christoffel symbols of $g=-f\,du^2-2\,du\,dr+r^2\mathsf s_{BC}d\theta^Bd\theta^C$ that we need are $\Gamma^c_{rr}=0$, $\Gamma^r_{ur}=\half f'$, $\Gamma^u_{ur}=0$, $\Gamma^r_{uu}=\half ff'$, $\Gamma^u_{uu}=-\half f'$, $\Gamma^C_{rB}=r^{-1}\delta^C_B$, $\Gamma^u_{BC}=r\mathsf s_{BC}$, $\Gamma^r_{BC}=-fr\mathsf s_{BC}$, $\Gamma^c_{uB}=0$. With $\xi_c=g_{cd}\mathcal V^d$ the three conditions on $h$ are
+\[2\partial_r\xi_r=-\tilde h_{rr},\qquad\partial_r\xi_u+\partial_u\xi_r-f'\xi_r=-\tilde h_{ur},\qquad r^2\partial_r(r^{-2}\xi_B)+\partial_B\xi_r=-\tilde h_{rB} .\]
+They are solved one after the other by integration of powers $x^{p-2+j}$, without constants of integration, which is possible because $p$ is not an integer: $\xi_r=\mathsf O(p-1)$, $\xi_u=\mathsf O(p)$, $\xi_B=\mathsf O(p)$. Then
+\begin{gather*}
+h_{uu}=\tilde h_{uu}+2\partial_u\xi_u+f'\xi_u-ff'\xi_r,\qquad h_{uB}=\tilde h_{uB}+\partial_u\xi_B+\partial_B\xi_u,\\
+h_{BC}=\tilde h_{BC}+D_B\xi_C+D_C\xi_B-2r(\xi_u-f\xi_r)\,\mathsf s_{BC}
+\end{gather*}
+are $\mathsf O(p)$, since $f\xi_r=\mathsf O(p)$. We have $A_u=O(x)$, $\mathcal V^u=-\xi_r=\mathsf O(p-1)$ and $\mathcal V^r=f\xi_r-\xi_u=\mathsf O(p)$. So $(\mathcal L_{\mathcal V}A)_r=A_u\partial_r\mathcal V^u=\mathsf O(p-1)$, and $a_r=0$ is solved by $\chi=\mathsf O(p)$. Then $a_B=\tilde a_B+A_u\partial_B\mathcal V^u+\partial_B\chi$ and $a_u=\tilde a_u+\mathcal V^r\partial_rA_u+A_u\partial_u\mathcal V^u+\partial_u\chi$ are $\mathsf O(p)$.
+\end{proof}
+\begin{lemma}\label{Lmode} Let $U=e^{-i\omega_jt_*}U^{(0)}$ be a solution of $\mathcal LU=0$ with one angular momentum, smooth for $r_-<r\le r_1$, $\omega_j=-ip\kappa_-$, and let $p>0$ not be an integer. Then there are $\mathcal V,\chi$, smooth for $r_-<r\le r_1$, such that the components of $U+(\mathcal L_{\mathcal V}g,\mathcal L_{\mathcal V}A+d\chi)$ in the coordinates $(u,r,\theta)$ have the form $e^{-\gamma u}(\mathsf b_1(r)+x^p\,\mathsf b_2(r))$ times functions on the sphere, with $\mathsf b_1,\mathsf b_2$ analytic at $r_-$. In particular they are $C^k$ up to $r=r_-$ for every integer $k<p$.
+\end{lemma}
+\begin{proof} By a gauge transformation on $r_-<r\le r_1$, which is found by solving a regular linear system of ordinary differential equations in $r$, we obtain $\mathcal L_0U=0$ and the gauge conditions. Let $\mathsf y(r)$ be the vector of the $N$ components of $U$ in the frame $du,dr,d\theta$, without the factor $e^{-\gamma u}$. From
+\[\Box=f\partial_r^2+f'\partial_r-2\partial_u\partial_r+\dots,\qquad\nabla_u\partial_u=\kappa_-\partial_u,\quad\nabla_u\partial_r=-\kappa_-\partial_r\quad\text{at }r_-,\]
+and $f=-2\kappa_-x+O(x^2)$ we get a system with analytic coefficients
+\begin{equation}\label{frob}
+x\,\mathsf y''+\mathsf A(x)\,\mathsf y'+\mathsf B(x)\,\mathsf y=0,\qquad\mathsf A(0)=1-p+\mathsf s+\mathsf e .
+\end{equation}
+Here $\mathsf s$ is diagonal and is the boost weight of a component, the number of its lower indices $r$ minus the number of its lower indices $u$, between $-2$ and $2$. The matrix $\mathsf e$ comes from the terms in which the background field strength multiplies $\partial_ra$ or $\partial_rh$. The coefficients of these terms contain only $g$ and the field strength and no derivatives of $g$. At $r=r_-$ they are invariant under boosts $du\mapsto s\,du$, $dr\mapsto s^{-1}dr$, because $f=0$ there. So a derivative $\partial_r$ of a component of weight $\mathsf s$ can only occur in an equation for a component of weight $\mathsf s+1$. Hence $\mathsf e$ is nilpotent and $\mathsf A(0)$ has the eigenvalues $1-p+\mathsf s$. As $p$ is not an integer, the matrices $j-1+\mathsf A(0)$, $j=1,2,\dots$, are invertible, and for every $\mathsf y(0)$ there is exactly one analytic solution. So there is an $N$-dimensional space $S_1$ of solutions that are $e^{-\gamma u}$ times analytic tensors in $(u,r)$. The map $t\mapsto-t$, $a\mapsto-a$ is a symmetry of the equations, and exchanges $u$ and $-v$. Applied to the solutions with $-\gamma$ in place of $\gamma$ it gives an $N$-dimensional space $S_2$ of solutions that are $e^{-\gamma v}$ times analytic tensors in $(v,r)$. In the coordinates $(t,r)$ the continuation in $r$ round $r_-$ multiplies the elements of $S_1$ by $e^{-i\pi p}$ and those of $S_2$ by $e^{i\pi p}$, by \eqref{zminus}. These numbers are different. So $S_1\cap S_2=0$, and $S_1+S_2$ is the whole space of solutions, which has dimension $2N$. We write $U=U_1+U_2$. The coefficients of $\mathcal L$ and of the gauge conditions have no monodromy, so $U_1$ and $U_2$ satisfy these equations separately. $U_1$ is smooth at $r_-$. To $U_2$ we apply Lemma~\ref{LG}.
+\end{proof}
+This proves the gauge statements \cite[(3.14), (3.37)]{DRS} for all powers of $r-r_-$. Dias, Reall and Santos give the leading powers, and for $\ell=1$ they state the result without the calculation.
+
+\subsection{The remainder}
+\begin{lemma}\label{Lrem} Let $k\ge0$ be an integer, $\alpha_1>(k+3)\kappa_-$, and let $\tilde U$ be a solution of $\mathcal L_0\tilde U=0$ on $\mathcal R\times S^2$, $\mathcal R=\{z\ge z_1,u\ge u_0\}$, for which all derivatives at $z=z_1$ are $O(e^{-\alpha_1t})$. Then the components of $\tilde U$ in the coordinates $(u,r,\theta)$ extend to $r=r_-$ as $C^k$ functions.
+\end{lemma}
+\begin{proof} Let $\partial_u,\partial_v$ be the null derivatives in the coordinates $(u,v)$ and let $\nab$, $\lap$ belong to the unit sphere. In the frame $du,dr,d\theta$ the system is
+\begin{equation}\label{sys}
+4\,\partial_u\partial_v\tilde U=-4\,\mathsf G\,\partial_v\tilde U-\frac{|f|}{r^2}\,\lap\tilde U+f\cdot\bigl(\partial_u\tilde U,\partial_v\tilde U,\nab\tilde U,\tilde U\bigr),\qquad\mathsf G=\kappa_-(\mathsf s+\mathsf e) ,
+\end{equation}
+where the last bracket stands for a linear combination with bounded smooth coefficients. This is \eqref{frob} in the time domain: $\partial_v=\half f\partial_r$ at fixed $u$. After a rescaling of the frame and of $a$ against $h$ the matrix $\mathsf e$ is as small as we like, so $|\mathsf G|\le(2+\eps)\kappa_-$. Let $a_0$ be a number with $\frac94\kappa_-<a_0<\alpha_1$, and
+$\varpi_1=e^{2a_0u+\kappa_-(v-u)/2}$, $\varpi_2=e^{2a_0u}$,
+\[E(z)=\int_{u\ge u_0}\int_{S^2}\Bigl(\varpi_1|\partial_v\tilde U|^2+\varpi_2|\partial_u\tilde U|^2+\frac{(\varpi_1+\varpi_2)|f|}{4r^2}|\nab\tilde U|^2\Bigr)\,dt .\]
+We multiply \eqref{sys} by $\varpi_1\partial_v\tilde U$ and by $-\varpi_2\partial_u\tilde U$ and integrate over the sphere and over $t$ at fixed $z$. With $\partial_u=\half(\partial_t-\partial_z)$, $\partial_v=\half(\partial_t+\partial_z)$ this gives
+\begin{equation}\label{en}
+\frac{dE}{dz}\le-\bigl[4(a_0-\tfrac14\kappa_-)-8\kappa_--5\eps\kappa_-\bigr]\int\!\!\int\varpi_1|\partial_v\tilde U|^2+Ce^{-cz}E .
+\end{equation}
+The reasons are: $\partial_u\varpi_1=2(a_0-\frac14\kappa_-)\varpi_1$ gives the first term, and the matrix $\mathsf G$ the next one. The factors $\varpi_1|f|r^{-2}$ and $\varpi_2|f|r^{-2}$ of the angular terms are differentiated by $\partial_v$ and $\partial_u$, respectively; the logarithmic derivatives tend to $\half\kappa_--\kappa_-<0$ and $2a_0+\kappa_->0$ for $z\to\infty$, and both have the favourable sign. The boundary term at $u=u_0$ is $-\int(2\varpi_1|\partial_v\tilde U|^2+\varpi_2|f||\nab\tilde U|^2/(2r^2))$. The remaining terms are products of two of the quantities in $E$ with a factor that decays: for example $\varpi_2|\partial_u\tilde U||\partial_v\tilde U|\le e^{-\kappa_-z/2}(\varpi_2|\partial_u\tilde U|^2\,\varpi_1|\partial_v\tilde U|^2)^{1/2}$, and $\varpi_1|f|\le Ce^{-cz}(\varpi_1\varpi_2)^{1/2}$ because $|f|\le Ce^{-2\kappa_-z}$. Terms with $\tilde U$ itself are estimated by $\int e^{2a_0t}|\tilde U|^2dt\le a_0^{-2}\int e^{2a_0t}|\partial_t\tilde U|^2dt$. If $\eps$ is small, the bracket in \eqref{en} is positive, because $a_0>\frac94\kappa_-$, and $E(z)\le CE(z_1)<\infty$ by the lemma of Gronwall.
+
+The operators $\partial_t$ and the rotations commute with $\mathcal L_0$. So the same estimate holds for all their products applied to $\tilde U$, and by the Sobolev inequality $|\partial_t^i\nab^j\tilde U|\le Ce^{-a_0u}$ in $\mathcal R$. For $\mathsf Y_m=\partial_r^m\tilde U$ (at fixed $u$) we get from \eqref{sys} as in \eqref{trj}
+\[D\mathsf Y_m=\bigl(\tfrac m2f'-\mathsf G\bigr)\mathsf Y_m+\mathsf R_m ,\]
+where $\mathsf R_m$ contains $\mathsf Y_0,\dots,\mathsf Y_{m-1}$ and at most two derivatives of them along $\partial_t$ and the sphere. The propagator from $u'$ to $u\le u'$ is at most $Ce^{(m+2+\eps)\kappa_-(u'-u)}$. We choose $a_0$ between $(k+2+\eps)\kappa_-$, $\frac94\kappa_-$ and $\alpha_1$. Then the proof of Lemma~\ref{Lint}, with $a_0$ in place of $\alpha'$, shows for $m\le k$ that $\mathsf Y_m$ and its derivatives along $\partial_t$ and the sphere are $O(e^{-a_0u})$ and have limits at $r=r_-$, locally uniformly.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{TM}}
+We may assume $k\ge2$. Let $C_0\in(k+3,k+4)$ be none of the numbers $\lambda_{\ell,\pm}+n$. For $|Q|\to Q_{\rm ext}$ the number $\gamma_0$ in \eqref{gam0} has a positive limit by Section~\ref{sec:holes}, and $\kappa_-\to0$. So for $|Q|$ close to $Q_{\rm ext}$ we can choose $\alpha_1$, close to $C_0\kappa_-$, with $(k+3)\kappa_-<\alpha_1<\gamma_0$, such that no resonance of $\mathcal L_0$ lies on $\im\omega=-\alpha_1$. By Theorem~\ref{T2} the master equations have, with $-\im\omega<\alpha_1$, only modes $-i\gamma$ with $\gamma/\kappa_-$ near one of finitely many numbers $\lambda_{\ell,\pm}+n$. By Theorem~\ref{T3}
+\[\frac\gamma{\kappa_-}=(\lambda_{\ell,\pm}+n)\bigl(1-c_1d+O(d^2)\bigr),\qquad c_1>0 ,\]
+so for small $d$ \emph{none of these numbers is an integer}, and by Corollary~\ref{C1} all of them are larger than $k$. In the same way $\gamma/\kappa_+=(\lambda_{\ell,\pm}+n)(1+c_1d+O(d^2))$ is not an integer, and $\gamma/\kappa_c<1$; so $\psi_+$ and $\psi_c$ are analytic in $\omega$ near these modes, as was used in the proof of Lemma~\ref{Lgauge}. This determines $Q_1$.
+
+Let $(\dot g,\dot A)$ be a solution as in the theorem. We add a pure gauge solution to obtain $\mathcal L_0U=0$ and the gauge conditions, and use \eqref{exp}. The sum of the terms with $\im\omega_j\ge0$ is a linearised Kerr--Newman--de Sitter solution plus a pure gauge solution \cite[Theorem 5.1]{Hi18}. (In the formula for the potentials $V_\pm$ on page 68 of version 2 on the arXiv the term $9M^2$ under a square root is missing. D'Ambrosio \cite[Remark 4.2]{DA} noted this and showed that the theorem is not affected; compare Lemma~\ref{L1}.) In that theorem the gauge functions $\mathcal V,\chi$ are given for $r\in J$. We continue them to $r_-<r\le r_1$: the two gauge conditions are linear wave equations for $(\mathcal V,\chi)$, which we solve from $r=r_+-\eps/2$ inwards, where $r$ is a time function. Then both sides satisfy $\mathcal L_0U=0$ and have the same data at $r=r_+-\eps/2$, so they agree. By Lemma~\ref{Lgauge} each of the other $U_j$ is pure gauge up to a finite sum of modes without powers of $t_*$, with frequencies in the list just described, and by Lemma~\ref{Lmode} with $p=\gamma/\kappa_->k$ these are $C^k$ up to the Cauchy horizon after a change of gauge. All derivatives of $\tilde U$ are $O(e^{-\alpha_1t})$ at $r=r_+-\eps$, and therefore also at $r=r_1$, because the distance in $z$ is finite and the equations are invariant under translations in $t$. So Lemma~\ref{Lrem} applies to $\tilde U$. The gauge functions used here are smooth for $r_-<r\le r_1$, $u\ge u_0$, if $u_0$ is so large that this region is in the domain of dependence of $\Sigma_0$.\qed
+
+The linearised Kerr--Newman--de Sitter solutions are smooth at the Cauchy horizon in a suitable gauge: a change of the parameters $M$, $Q$ gives $-\delta f\,du^2$ in the coordinates $(u,r)$, and the rotation gives $f_u=c_2'r^{-2}+c_2''r$ as in Section~\ref{sec:axial}. So the theorem is true for the perturbation as a whole. We subtract them in the statement because they do not decay.
+
+\section{Programs and numbers}\label{sec:num}
+The proofs do not depend on a computer, except that the agreement of \eqref{Vpol} with the formula printed in \cite{KI} was checked by a program. The programs are in the repository \url{https://github.com/arhancanli/quantavane-near-extremal-gravitational-modes}.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{identities.py} checks the algebraic identities of Sections~\ref{sec:eq} and \ref{sec:all} exactly, as identities between rational functions.
+\item \texttt{table.py} computes the numbers \eqref{lam}, see Table~\ref{tab1}.
+\end{itemize}
+The other programs illustrate the results in floating point arithmetic, without error bounds.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{modes.py} computes modes from power series at the horizons. It reproduces the $21$ frequencies printed in \cite[Table 1]{DRS} for $r_+/r_c=0.2$, $Q/Q_{\rm ext}=0.98$ up to the last printed digit. For the slowest mode there, $\omega r_c=-0.200374\,i$, the formula \eqref{first} without its error term gives $-0.199994\,i$, and the near-horizon formula of \cite{DRS} gives $-0.191033\,i$. Table~\ref{tab2} compares \eqref{first} with computed modes: when $d$ is halved, the distance is divided by a number between $3.3$ and $4$, which is closer to $4$ for the smaller $d$. The program also confirms Lemma~\ref{Liso} by integrating the polar equations independently, and its values agree with Proposition~\ref{Psing}: for $r_+=0.3$, $d=0.01$ the slowest mode of $\Phi_-$ with $\ell=2$ has $A_s/A_r\approx-1.3\cdot10^{-10}$.
+\item \texttt{count.py} counts the modes in boxes $|\re\omega|\le S$, $-0.3\,\kappa_+\le-\im\omega\le G\kappa_+$ by the change of the argument of the Wronskian, with $S$ above the frequency of the photon sphere. The boxes for $r_+=0.3$, $d=0.006$ (with $G=3.4$ for $\Phi_+$, $\ell=1,2$, and $\Phi_-$, $\ell=2,3$; with $G=4.4$ for $\Phi_+$, $\ell=1$, and $\Phi_-$, $\ell=2$) and for $r_+=0.15$, $d=0.003$ (with $G=2.6$ for $\Phi_+$, $\ell=1$, and $\Phi_-$, $\ell=2$) contain exactly the modes of Theorem~\ref{T2}. For $r_+=0.3$, $d=0.02$, $\ell=1$ there are in addition two modes of the photon sphere: this hole is not close enough to extremality.
+\item \texttt{paths.py} evaluates the condition \eqref{cond} on the path of Section~\ref{sec:I} and on the path at the event horizon of Section~\ref{sec:II}, and \texttt{figure.py} draws Figure~\ref{fig}.
+\end{itemize}
+Each program contains wrong statements that it must reject.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{llllllll}\hline
+$\Lambda M^2$&$r_+/r_c$&$h$&$\lambda_{2,-}=\lambda_*$&$\lambda_{1,+}$&$\lambda_{3,-}$&$\lambda_{2,+}$\\\hline
+$0.005$&$0.0428$&$0.9899$&$2.0081$&$3.0081$&$3.0139$&$4.0139$\\
+$0.020$&$0.0909$&$0.9589$&$2.0340$&$3.0341$&$3.0582$&$4.0583$\\
+$0.050$&$0.1579$&$0.8924$&$2.0939$&$3.0946$&$3.1606$&$4.1614$\\
+$0.100$&$0.2601$&$0.7645$&$2.2312$&$3.2354$&$3.3942$&$4.3988$\\
+$0.150$&$0.3831$&$0.6009$&$2.4680$&$3.4845$&$3.7950$&$4.8126$\\
+$0.200$&$0.5960$&$0.3458$&$3.1339$&$4.2173$&$4.9146$&$6.0016$\\
+$0.220$&$0.8451$&$0.1133$&$5.1820$&$6.6269$&$8.3424$&$9.7977$\\\hline
+\end{tabular}
+\caption{The limits of $-\im\omega/\kappa_-$ for the slowest modes, from \eqref{lam}. These are the numbers of \cite[(5.26)]{DRS}.}\label{tab1}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lllllll}\hline
+$r_+$&field, $\ell$, $n$&$\lambda+n$&$d=0.01$&$d=0.005$&$d=0.0025$&distance from \eqref{first}\\\hline
+$0.15$&$\Phi_-$, $2$, $0$&$2.1207$&$1.96873$&$2.04329$&$2.08163$&$0.0093$, $0.0023$, $0.00059$\\
+&$\Phi_+$, $1$, $0$&$3.1219$&$2.90795$&$3.01140$&$3.06575$&$0.0197$, $0.0050$, $0.0013$\\
+$0.30$&$\Phi_-$, $2$, $0$&$2.7670$&$2.60129$&$2.68187$&$2.72385$&$0.0052$, $0.0013$, $0.00034$\\
+&$\Phi_+$, $1$, $0$&$3.8084$&$3.59419$&$3.69795$&$3.75231$&$0.0090$, $0.0023$, $0.00059$\\
+$0.38$&$\Phi_-$, $2$, $0$&$4.8053$&$4.16370$&$4.45451$&$4.62117$&$0.0237$, $0.0071$, $0.0020$\\
+&$\Phi_+$, $1$, $0$&$6.1736$&$5.37930$&$5.73845$&$5.94499$&$0.0329$, $0.0097$, $0.0027$\\\hline
+\end{tabular}
+\caption{Computed values of $\gamma/\kappa_-$ for $\Lambda=3$, and their distances from the main term of \eqref{first}, for the three values of $d$. The column $\lambda+n$ is the limit for $d\to0$. For $d\to0$ the three values of $r_+$ belong to $\Lambda M^2=0.062$, $0.182$, $0.219$.}\label{tab2}
+\end{table}
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{I} A.~Canli, The slowly decaying quasinormal modes of near-extremal Reissner--Nordstr\"om--de Sitter black holes, preprint, version 1.0, 26 December 2026, \url{https://github.com/arhancanli/quantavane-near-extremal-censorship}.
+\bibitem{Al} M.~R.~Alipour, Strong cosmic censorship and the Aretakis instability in Einstein--ModMax--de Sitter black holes, arXiv:2612.45525 (2026).
+\bibitem{Ap} M.~A.~Apetroaie, Instability of gravitational and electromagnetic perturbations of extremal Reissner--Nordstr\"om spacetime, Ann.\ PDE 9 (2023) 22, arXiv:2211.09182.
+\bibitem{BMM} P.~R.~Brady, I.~G.~Moss, R.~C.~Myers, Cosmic censorship: as strong as ever, Phys.\ Rev.\ Lett.\ 80 (1998) 3432--3435, arXiv:gr-qc/9801032.
+\bibitem{CCDHJ} V.~Cardoso, J.~L.~Costa, K.~Destounis, P.~Hintz, A.~Jansen, Quasinormal modes and strong cosmic censorship, Phys.\ Rev.\ Lett.\ 120 (2018) 031103, arXiv:1711.10502.
+\bibitem{Ch} C.~M.~Chambers, The Cauchy horizon in black hole--de Sitter spacetimes, Ann.\ Israel Phys.\ Soc.\ 13 (1997) 33--84, arXiv:gr-qc/9709025.
+\bibitem{CG} J.~L.~Costa, P.~M.~Gir\~ao, Higher order linear stability and instability of Reissner--Nordstr\"om's Cauchy horizon, Anal.\ Math.\ Phys.\ 10 (2020) 40, arXiv:1902.10726.
+\bibitem{CGNS} J.~L.~Costa, P.~M.~Gir\~ao, J.~Nat\'ario, J.~D.~Silva, On the occurrence of mass inflation for the Einstein--Maxwell-scalar field system with a cosmological constant and an exponential Price law, Comm.\ Math.\ Phys.\ 361 (2018) 289--341, arXiv:1707.08975.
+\bibitem{Cha} S.~Chandrasekhar, The mathematical theory of black holes, Oxford University Press, 1983.
+\bibitem{Co1} D.~Coates, Static Einstein--Maxwell spectral escape at the ultracold Reissner--Nordstr\"om--de Sitter boundary, preprint, Zenodo, 21 June 2026, doi:10.5281/zenodo.20788538.
+\bibitem{Co2} D.~Coates, Four roots and a centre, preprint, Zenodo, 2 December 2026, doi:10.5281/zenodo.24734159.
+\bibitem{DA} I.~D'Ambrosio, Strong cosmic censorship fails for smooth Einstein--Maxwell data with a positive cosmological constant, preprint, version 1, Zenodo, 26 December 2026, doi:10.5281/zenodo.25663791.
+\bibitem{DS} M.~Dafermos, Y.~Shlapentokh-Rothman, Rough initial data and the strength of the blue-shift instability on cosmological black holes with $\Lambda>0$, Class.\ Quantum Grav.\ 35 (2018) 195010, arXiv:1805.08764.
+\bibitem{DERS} O.~J.~C.~Dias, F.~C.~Eperon, H.~S.~Reall, J.~E.~Santos, Strong cosmic censorship in de Sitter space, Phys.\ Rev.\ D 97 (2018) 104060, arXiv:1801.09694.
+\bibitem{DRS} O.~J.~C.~Dias, H.~S.~Reall, J.~E.~Santos, Strong cosmic censorship: taking the rough with the smooth, JHEP 10 (2018) 001, arXiv:1808.02895.
+\bibitem{DF} G.~Dotti, J.~M.~Fern\'andez~T\'io, Black hole nonmodal linear stability: even perturbations in the Reissner--Nordstr\"om case, Phys.\ Rev.\ D 101 (2020) 024034, arXiv:1911.04562.
+\bibitem{DSa} O.~J.~C.~Dias, J.~E.~Santos, Origin of the Reissner--Nordstr\"om--de Sitter instability, arXiv:2005.03673 (2020).
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \url{https://dlmf.nist.gov}.
+\bibitem{Dy} S.~Dyatlov, Spectral gaps for normally hyperbolic trapping, Ann.\ Inst.\ Fourier 66 (2016) 55--82, arXiv:1403.6401.
+\bibitem{EN} K.-J.~Engel, R.~Nagel, One-parameter semigroups for linear evolution equations, Springer, New York, 2000.
+\bibitem{FA} A.~J.~Fang, M.~A.~Apetroaie, Late-time asymptotics for cold extremal Reissner--Nordstr\"om--de Sitter, arXiv:2612.41343 (2026).
+\bibitem{Ga} D.~Garman, Reissner--Nordstr\"om--de Sitter coupled electromagnetic-gravitational QNMs and strong cosmic censorship, version 1.0.0, Zenodo, 30 November 2026, doi:10.5281/zenodo.24699726.
+\bibitem{Gi} E.~Giorgi, The linear stability of Reissner--Nordstr\"om spacetime: the full subextremal range $|Q|<M$, Comm.\ Math.\ Phys.\ 380 (2020) 1313--1360, arXiv:1910.05630.
+\bibitem{Hi18} P.~Hintz, Non-linear stability of the Kerr--Newman--de Sitter family of charged black holes, Ann.\ PDE 4 (2018) 11, arXiv:1612.04489.
+\bibitem{Hi25} P.~Hintz, Quasinormal modes of near-extremal Reissner--Nordstr\"om--de Sitter spacetimes, arXiv:2504.01734 (2025).
+\bibitem{HiKN} P.~Hintz, Perturbations of Kerr--Newman black holes: separation and mode stability, arXiv:2609.33661 (2026).
+\bibitem{HV16} P.~Hintz, A.~Vasy, Global analysis of quasilinear wave equations on asymptotically Kerr--de Sitter spaces, Int.\ Math.\ Res.\ Not.\ 2016 (2016) 5355--5426, arXiv:1404.1348.
+\bibitem{HV18} P.~Hintz, A.~Vasy, The global non-linear stability of the Kerr--de Sitter family of black holes, Acta Math.\ 220 (2018) 1--206, arXiv:1606.04014.
+\bibitem{HV} P.~Hintz, A.~Vasy, Analysis of linear waves near the Cauchy horizon of cosmological black holes, J.\ Math.\ Phys.\ 58 (2017) 081509, arXiv:1512.08004.
+\bibitem{Jo} J.~Joykutty, Existence of zero-damped quasinormal frequencies for nearly extremal black holes, Ann.\ Henri Poincar\'e 23 (2022) 4343--4390, arXiv:2112.05669.
+\bibitem{KI} H.~Kodama, A.~Ishibashi, Master equations for perturbations of generalised static black holes with charge in higher dimensions, Prog.\ Theor.\ Phys.\ 111 (2004) 29--73, arXiv:hep-th/0308128.
+\bibitem{Lu} R.~Luna, M.~Zilh\~ao, V.~Cardoso, J.~L.~Costa, J.~Nat\'ario, Strong cosmic censorship: the nonlinear story, Phys.\ Rev.\ D 99 (2019) 064014, arXiv:1810.00886.
+\bibitem{MM} F.~Mellor, I.~Moss, Stability of black holes in de Sitter space, Phys.\ Rev.\ D 41 (1990) 403--409.
+\bibitem{MM2} F.~Mellor, I.~Moss, A reassessment of the stability of the Cauchy horizon in de Sitter space, Class.\ Quantum Grav.\ 9 (1992) L43.
+\bibitem{Mi} F.~S.~Miguel, Interior quasinormal modes and strong cosmic censorship, arXiv:2012.10455 (2020).
+\bibitem{Mo} V.~Moncrief, Odd-parity stability of a Reissner--Nordstr\"om black hole, Phys.\ Rev.\ D 9 (1974) 2707--2709; Stability of Reissner--Nordstr\"om black holes, Phys.\ Rev.\ D 10 (1974) 1057--1059.
+\bibitem{Ne} Neko2333OWO, A certified spectral gap and the failure of strong cosmic censorship for linear waves on an explicit Reissner--Nordstr\"om--de Sitter black hole, preprint, Zenodo, 16 November 2026, doi:10.5281/zenodo.24285820.
+\bibitem{Pe} M.~Perreault, A quasinormal-mode free strip and linear scalar strong cosmic censorship on an open family of Reissner--Nordstr\"om--de Sitter black holes, preprint, version 1.0.2, Zenodo, 24 December 2026, doi:10.5281/zenodo.25582453.
+\bibitem{PeG} M.~Perreault, Coupled gravito-electromagnetic quasinormal modes and linearized strong cosmic censorship on Reissner--Nordstr\"om--de Sitter black holes, preprint, version 1.1, Zenodo, 29 December 2026 (first version 26 December 2026), doi:10.5281/zenodo.25643737.
+\bibitem{SGC} S.~Sarkar, S.~Gera, A.~Chowdhury, C.~Singha, S.~M.~Dasan, S.~Chakraborty, Quasinormal modes of Kerr--Newman--de Sitter black holes: linear stability and strong cosmic censorship conjecture, arXiv:2611.09606 (2026).
+\bibitem{SZ} Z.~Stuchl\'ik, A.~Zhidenko, Nonoscillatory gravitational quasinormal modes of Reissner--Nordstr\"om--de Sitter spacetime, Phys.\ Rev.\ D 114 (2026) 084038, arXiv:2506.09829.
+\bibitem{Wa} C.~M.~Warnick, On quasinormal modes of asymptotically anti-de Sitter black holes, Comm.\ Math.\ Phys.\ 333 (2015) 959--1035, arXiv:1306.5760.
+\bibitem{WLW} C.~Weller, D.~Li, P.~Wagle, Y.~Chen, N.~Yunes, Parity isospectrality of the Kerr--Newman--de Sitter black hole, arXiv:2610.03701 (2026).
+\bibitem{Yo} D.~Yoshida, Separation of variables for coupled radiative perturbations of Kerr--Newman--de Sitter black holes, arXiv:2610.20500 (2026).
+\bibitem{Ze} F.~J.~Zerilli, Perturbation analysis for gravitational and electromagnetic radiation in a Reissner--Nordstr\"om geometry, Phys.\ Rev.\ D 9 (1974) 860--868.
+\bibitem{Zh} J.-K.~Zhao, Exact algebraic separation of the gravitoelectromagnetic perturbations of Kerr--Newman--(anti-)de Sitter black holes, arXiv:2610.22274 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+% written by programs/figure.py
+\begin{tikzpicture}[font=\small]
+\draw[->] (-3.4,0) -- (3.5,0) node[below] {$\re z$};
+\draw[->] (0,-1.5) -- (0,1.7) node[left] {$\im z$};
+\draw[very thick] (-2.818,-1.029) -- (2.818,1.029);
+\draw (1.5,0) arc (0:20.05:1.5);
+\node at (1.75,0.3) {$\theta$};
+\fill (0,0) circle (1.6pt);
+\node[anchor=west] at (0.05,-0.3) {maximum of $V$};
+\node[align=center] at (-2.9,0.5) {event\\horizon};
+\node[align=center] at (2.6,-1.05) {cosmological\\horizon};
+\node at (1.579,1.136) {$z=se^{i\theta}$};
+\draw[->] (4.490,0) -- (11.350,0) node[below] {$\re\kappa y$};
+\draw[->] (11.000,-2.7) -- (11.000,0.7) node[left] {$\im\kappa y$};
+\draw[very thick] (10.475,-0.000) -- (9.950,-0.000) -- (8.900,-0.250) -- (5.120,-2.512);
+\fill (10.475,-0.000) circle (1.6pt);
+\fill (9.950,-0.000) circle (1.6pt);
+\fill (8.900,-0.250) circle (1.6pt);
+\node[above] at (10.475,0) {$\kappa y_b$};
+\node[above left] at (10.050,0) {$-\kappa\rho_1$};
+\node[below] at (10.213,-0.020) {1};
+\node[below] at (9.425,-0.245) {2};
+\node[below] at (7.160,-1.501) {3};
+\node[align=left,anchor=west] at (4.490,0.35) {to the event horizon};
+\end{tikzpicture}
